@@ -14,6 +14,46 @@ window.DMM_TEXT = {
 
   mix: {
     braaf: [
+      'o|{A}, doe alsof je een nieuwslezer bent en breng het nieuws over {B}. Lacht {B}? Dan drinkt {B} 2.',
+      'o|{A}, wat staat er bovenaan je bucketlist? Iedereen die dat ook wil, proost mee met 1 slok.',
+      'o|{A} mag de muziek kiezen voor het volgende nummer. Klaagt iemand? Die drinkt 2.',
+      'o|{A}, raad de lievelingskleur van {B}. Fout? 2 slokken. Goed? {B} drinkt 2.',
+      'o|{A}, maak een toost van één zin op {B}. Daarna drinken jullie allebei 1.',
+      'o|{A} en {B} spelen 10 seconden spiegeltje: {B} doet {A} na. Lacht iemand van de twee? Die drinkt 2.',
+      'o|{A}, noem iets wat je nog nooit tegen {B} hebt gezegd. Te braaf volgens de groep? 2 slokken.',
+      'o|{A}, wie hier kan het best koken? Die deelt 2 uit. Wie het slechtst? Die drinkt 1.',
+      'o|{A}, praat tot je volgende beurt als een sportcommentator. Vergeten = 1 slok.',
+      'o|De persoon die het dichtst bij woont, drinkt 1. De verste deelt 2 uit.',
+      'o|{A}, laat je meest gebruikte emoji zien. Heeft iemand dezelfde? Jullie drinken allebei 2.',
+      'o|{A}, geef {B} een bijnaam voor de rest van de avond. Wie {B} niet zo noemt, drinkt 1.',
+      'o|{A}, wat is je slechtste eigenschap? Is de groep het eens? Deel 2 uit. Niet eens? Drink 2.',
+      'o|{A}, zing "Lang zal ze leven" voor {B}. Iedereen zingt mee en drinkt 1.',
+      'o|{A}, laat je wallpaper zien. De groep geeft een cijfer. Onder de 6? 2 slokken.',
+      'o|{A} beslist: wie heeft vanavond de leukste outfit? Die deelt 3 uit.',
+      'o|{A}, raad hoe oud {B} was bij de eerste zoen. Er meer dan 1 jaar naast? 2 slokken.',
+      'o|{A}, zeg het alfabet zo snel mogelijk op. Fout of trager dan 10 seconden? 2 slokken.',
+      'o|{A} en {B} wisselen van plek. Wie het laatst zit, drinkt 1.',
+      'o|{A}, noem drie dingen die je vandaag hebt gegeten. Iemand die er één ook had, drinkt 1.',
+      'i|Iedereen die op een fiets is gekomen, drinkt 1.',
+      'i|Iedereen die vandaag al koffie heeft gehad, drinkt 1. Meer dan drie? Nog 1.',
+      'i|Iedereen die ooit een huisdier heeft gehad, drinkt 1. Laat een foto zien en je deelt er 2 uit.',
+      'i|Iedereen die een bijbaan heeft, drinkt 1. Wie het meest verdient per uur, deelt 2 uit.',
+      'i|Iedereen die vandaag nog niet heeft gegeten, drinkt water. Echt.',
+      'i|Iedereen die rechtshandig is, drinkt 1. Linkshandigen delen er 1 uit.',
+      'i|Iedereen die ooit in een ander land heeft gewoond, drinkt 2.',
+      'i|Iedereen die ooit een gebroken bot heeft gehad, drinkt 1.',
+      'd|{A} tegen {B}: noem om de beurt een merk van chips. Wie stokt, drinkt 2.',
+      'd|{A} tegen {B}: noem om de beurt een Nederlandse plaats met een "-dam" erin. Wie stokt, drinkt 2.',
+      'd|{A} tegen {B}: noem om de beurt een speler van het Nederlands elftal. Wie stokt, drinkt 2.',
+      'd|{A} tegen {B}: duimworstelen. Verliezer drinkt 2.',
+      'd|{A} tegen {B}: wie het langst op één been staat. Verliezer drinkt 2.',
+      't30|{A}, noem in 30 seconden 10 woorden die rijmen op "bier". Lukt het niet: 3 slokken.',
+      't20|{A}, noem in 20 seconden alle maanden van het jaar achterstevoren. Fout: 2 slokken.',
+      't30|{A}, teken in 30 seconden iets op een bierviltje of servet. De groep moet raden wat het is. Niemand raadt het? 2 slokken.',
+      'r|Nieuwe regel: wie lacht, drinkt 1.|Lachen mag weer.',
+      'r|{A} is de duim: als {A} stiekem een duim op tafel legt, doet iedereen mee. Laatste drinkt 2.|{A} is geen duim meer.',
+      'r|Nieuwe regel: niemand mag vloeken. Fout = 1 slok.|Vloeken mag weer. Helaas.',
+      'r|Nieuwe regel: drinken alleen na "proost". Wie vergeet te proosten, drinkt nog 1.|Proosten hoeft niet meer.',
       'o|{A}, deel 3 slokken uit aan wie het laatst op vakantie was. Zelf het laatst? Dan drink je ze zelf.',
       'o|{A} en {B} wisselen van drankje voor één slok. Weigeren kost 3 slokken.',
       'o|{A}, doe je beste imitatie van {B}. Raadt de groep wie het is? Dan deelt {A} 2 slokken uit. Zo niet: 2 voor {A}.',
@@ -77,6 +117,29 @@ window.DMM_TEXT = {
       'g|duel', 'g|reactie', 'g|vinger', 'g|duel', 'g|vinger'
     ],
     ondeugend: [
+      'o|{A}, wie hier zou het eerst in een vechtpartij belanden? Die drinkt 2.',
+      'o|{A}, laat de groep je laatste zoekopdracht op YouTube zien of drink 3.',
+      'o|{A}, vertel over je meest gênante moment met een ex. Vertellen of 3 slokken.',
+      'o|{A}, wie in deze groep zou je nooit je wachtwoord geven? Die drinkt 2.',
+      'o|{A}, bel je moeder en zeg dat je van haar houdt. Durf je niet? 3 slokken.',
+      'o|{A}, welk liedje zet jij op als je alleen thuis bent en niemand kijkt? Zing het refrein of drink 3.',
+      'o|{A}, geef iedereen in de groep een bijnaam van één woord. Lacht er iemand niet? 2 slokken.',
+      'o|{A}, laat {B} een story plaatsen op jouw account. Weigeren: 4 slokken.',
+      'o|{A}, wie hier is het meest verliefd op zichzelf? Die drinkt 2.',
+      'o|{A}, vertel je grootste blunder op werk of school. Of drink 3.',
+      'o|{A}, welke maat zou jij als eerste opbellen als je uit de cel moet worden gehaald? Die deelt 2 uit.',
+      'o|{A} doet een catwalk door de kamer. De groep geeft punten. Onder de 7? 2 slokken.',
+      'o|{A}, wie hier heeft de slechtste smaak in mannen of vrouwen? Die drinkt 2.',
+      'i|Iedereen die ooit heeft gelogen over waar hij was: 2 slokken.',
+      'i|Iedereen die ooit een nachtje in een vreemd bed heeft geslapen: 2 slokken.',
+      'i|Iedereen die zich vandaag heeft opgetut voor iemand hier: 1 slok.',
+      'i|Iedereen die ooit is betrapt bij het spieken: 2 slokken.',
+      'i|Iedereen die op dit moment een crush heeft: 2 slokken.',
+      'd|{A} tegen {B}: noem om de beurt een excuus om niet te sporten. Wie stokt, drinkt 3.',
+      'd|{A} tegen {B}: noem om de beurt een bekende Nederlander die je zou zoenen. Wie stokt, drinkt 3.',
+      't30|{A}, verzin in 30 seconden een Tinder-bio voor {B}. Lacht de groep? Deel 3 uit. Zo niet: 3 slokken.',
+      'r|Nieuwe regel: wie zijn telefoon pakt, moet hem aan {A} geven om één appje te lezen. Weigeren = 3 slokken.|Telefoons zijn weer privé.',
+      'r|Nieuwe regel: alle meiden drinken dubbel. Of alle jongens: {A} beslist.|Iedereen drinkt weer gewoon.',
       'o|{A}, lees je laatste verstuurde appje voor, of drink 3.',
       'o|{A}, wie in deze groep zou het slechtst zijn in een relatie? Die drinkt 2.',
       'o|{A}, laat je zoekgeschiedenis van vandaag zien of drink 3.',
@@ -116,6 +179,21 @@ window.DMM_TEXT = {
       'g|duel', 'g|reactie', 'g|vinger'
     ],
     x: [
+      'o|{A}, wat is het gekste dat je ooit in bed hebt geprobeerd? Vertellen of 4 slokken.',
+      'o|{A}, kies iemand hier met wie je 7 minuten in de kast zou gaan. Die drinkt 2. Geen kast nodig.',
+      'o|{A}, geef {B} een kus op de wang. Of drink allebei 3. Nee is altijd oké.',
+      'o|{A}, wat is je geheime fantasie in één woord? Of 4 slokken.',
+      'o|{A}, laat de groep raden hoeveel mensen je hebt gezoend. Zit iemand er binnen 2 van? Jij drinkt 3.',
+      'o|{A}, beschrijf in drie woorden hoe {B} zoent. Weet je het niet? Raden en 2 slokken.',
+      'o|{A}, wie hier zou het best zijn in een one-night stand? Die deelt 3 uit.',
+      'o|{A}, wat trek je aan op een date als je zeker weet dat het raak is? Iedereen die dat sexy vindt, drinkt 1.',
+      'i|Iedereen die ooit is wakker geworden naast iemand van wie hij de naam niet wist: 3 slokken.',
+      'i|Iedereen die ooit seks heeft gehad op een plek met een slot op de deur dat niet werkte: 2 slokken.',
+      'i|Iedereen die ooit heeft gezoend op deze plek, hier in deze kamer: 2 slokken.',
+      'i|Iedereen die ooit iets ondeugends heeft gedaan in een vliegtuig, trein of bus: 3 slokken.',
+      'd|{A} tegen {B}: noem om de beurt een woord voor seks. Wie stokt of bloost, drinkt 3.',
+      't20|{A}, noem in 20 seconden 5 plekken waar je het nog nooit hebt gedaan maar wel zou willen. Mislukt: 3 slokken.',
+      'r|Nieuwe regel: wie een dubbelzinnige opmerking maakt, deelt 1 uit. Wie er niet om lacht, drinkt 1.|Iedereen mag weer serieus doen.',
       'o|{A}, beschrijf je ideale date in drie woorden. Iedereen die het daarmee eens is, drinkt 1.',
       'o|{A}, wie hier zoent volgens jou het best? Die deelt 3 uit.',
       'o|{A}, geef {B} een massage van 20 seconden. Of drink allebei 3. {B} mag altijd nee zeggen.',
@@ -151,6 +229,7 @@ window.DMM_TEXT = {
 
   nooit: {
     braaf: [
+      'een zandkasteel gebouwd dat groter was dan ik', 'een wedstrijd gewonnen', 'een hele dag in bed gelegen zonder ziek te zijn', 'iets gekocht en meteen weer teruggebracht', 'een concert in het buitenland bezocht', 'gezongen onder de douche en betrapt', 'een appje gestuurd en meteen verwijderd', 'meegedaan aan een pubquiz', 'gelogen over mijn lengte', 'een rijbewijs gehaald in één keer', 'stiekem andermans Netflix gebruikt', 'een film in de bioscoop alleen gekeken', 'een tent opgezet zonder hulp', 'een nacht op een vliegveld geslapen', 'mijn eigen haar geknipt',
       'een dag zonder telefoon geleefd', 'een vliegtuig gemist', 'iemand de verkeerde naam gegeven en het zo gelaten',
       'een cadeau doorgegeven aan iemand anders', 'gedaan alsof ik ziek was om ergens onderuit te komen', 'een hele serie in één weekend gekeken',
       'per ongeluk iemand anders zijn drankje gepakt', 'een selfie met een bekend persoon gemaakt', 'gehuild om een film',
@@ -164,6 +243,7 @@ window.DMM_TEXT = {
       'gewonnen met een loterij of kraslot', 'op tv of in de krant gestaan', 'met vreemden op vakantie gegaan', 'een hele pizza in mijn eentje opgegeten'
     ],
     ondeugend: [
+      'een appje gestuurd met "verkeerde persoon" terwijl het expres was', 'gezoend in een taxi', 'iemand gezoend van wie ik de naam niet wist', 'gelogen over mijn relatiestatus', 'stiekem iemands Instagram geliket van jaren geleden', 'dronken eten besteld dat ik nooit heb opgegeten', 'een date gehad met iemand van een datingapp', 'mijn ex in de kroeg ontweken', 'een feestje gegeven terwijl mijn ouders weg waren', 'geflirt om gratis drankjes', 'in de verkeerde wc beland op stap', 'iemand afgezegd voor een betere afspraak',
       'iemand gezoend die ik net had ontmoet', 'iemand geghost', 'gedaan alsof ik iemand niet zag op straat',
       'het profiel van een ex dagenlang gecheckt', 'dronken naar een ex geappt', 'op een datingapp gezeten in een relatie',
       'iemand anders zijn date versierd', 'gelogen in een sollicitatiegesprek', 'een nacht in een vreemd huis wakker geworden',
@@ -176,6 +256,7 @@ window.DMM_TEXT = {
       'iemand gekust op een eerste date', 'iets op mijn werk of school gedaan terwijl ik nog dronken was', 'per ongeluk een story gezien van iemand die ik stalkte'
     ],
     x: [
+      'seks gehad in een tent', 'iemand mee naar huis genomen na de eerste avond', 'gezoend met meer dan drie mensen op één avond', 'een erotisch verhaal gelezen in het openbaar', 'seks gehad terwijl er iemand anders in de kamer sliep', 'handboeien gebruikt', 'ondergoed gekocht om iemand te verleiden', 'gezoend met iemand uit mijn werk of klas', 'seks gehad op het strand', 'een rollenspel gedaan',
       'seks gehad op een openbare plek', 'een one-night stand gehad', 'een naaktfoto gestuurd', 'gezoend met iemand van hetzelfde geslacht',
       'geslapen met een ex', 'betrapt tijdens seks', 'seks gehad in een auto', 'een trio gehad',
       'iemand zijn naam vergeten de ochtend erna', 'seks gehad op een festival', 'een speeltje gekocht',
@@ -189,6 +270,7 @@ window.DMM_TEXT = {
 
   meest: {
     braaf: [
+      'het hardst lachen om eigen grappen', 'als eerste een kind krijgen', 'het vaakst te laat komen', 'een eigen podcast beginnen', 'per ongeluk iets in de fik steken', 'de beste speech houden op een bruiloft', 'verdwalen met Google Maps aan', 'miljonair worden', 'naar een bergdorp verhuizen', 'na één biertje al aangeschoten zijn', 'een huisdier een rare naam geven', 'een hele dag gamen',
       'een miljoen winnen en het binnen een jaar kwijt zijn', 'als eerste dronken zijn vanavond', 'beroemd worden',
       'verdwalen in de eigen stad', 'een kat adopteren op een dronken avond', 'vergeten waar de fiets staat',
       'de hele avond over werk of studie praten', 'een tattoo laten zetten op vakantie', 'in een realityshow terechtkomen',
@@ -201,6 +283,7 @@ window.DMM_TEXT = {
       'na een avond stappen nog naar de snackbar gaan', 'morgen de minste herinneringen aan vanavond hebben'
     ],
     ondeugend: [
+      'een ex een appje sturen om 3 uur \'s nachts', 'betrapt worden met spieken', 'iemand versieren in de supermarkt', 'per ongeluk een tweede date met de verkeerde persoon plannen', 'de baas zoenen op de kerstborrel', 'een tattoo met een ex-naam hebben', 'liegen over de leeftijd op een datingapp', 'de groepsapp per ongeluk iets geheims sturen', 'meegaan naar een afterparty bij vreemden',
       'een ex terugnemen', 'iemand ghosten', 'een date hebben met twee mensen in één week',
       'stiekem iemand uit deze groep leuk vinden', 'bij de eerste date al zoenen', 'dronken een ex appen vanavond',
       'iemand versieren met een slechte openingszin', 'betrapt worden met de verkeerde persoon', 'liegen over waar hij gisteravond was',
@@ -211,6 +294,7 @@ window.DMM_TEXT = {
       'van baan of studie wisselen om iemand leuk', 'een dikke kater hebben morgen', 'iets zeggen waar hij morgen spijt van heeft'
     ],
     x: [
+      'iets ondeugends kopen in een seksshop', 'de wildste vrijgezellenavond hebben', 'betrapt worden in een kleedhokje', 'een vreemde zoenen om een weddenschap', 'een nacht doorbrengen in een hotel met iemand die net ontmoet is', 'een spannende foto per ongeluk delen',
       'een one-night stand hebben vanavond', 'seks hebben op een rare plek', 'een sekstape maken',
       'iets kinky voorstellen', 'een trio voorstellen', 'het meest luidruchtig zijn in bed',
       'een speeltje in de tas hebben', 'naakt gaan zwemmen vanavond', 'iemand uit deze groep zoenen vanavond',
@@ -223,6 +307,7 @@ window.DMM_TEXT = {
 
   bom: {
     braaf: [
+      'Bekende kroegen of clubs', 'Dingen die je meeneemt naar een festival', 'Merken van auto\'s uit Duitsland', 'Voornamen met een J', 'Dingen die geel zijn', 'Gerechten met kaas', 'Dingen in een kantoor', 'Woorden met "bier" erin', 'Landen met een R', 'Spelletjes uit je jeugd', 'Dingen die je in de trein ziet', 'Liedjes van Nederlandse artiesten', 'Merken van sportkleding', 'Instrumenten in een orkest', 'Dingen in de koelkast', 'Woorden die beginnen met "schoon"', 'Personages uit tekenfilms', 'Dingen die je op de camping doet', 'Beroepen met een uniform', 'Gezelschapsspellen',
       'Biermerken', 'Landen in Europa', 'Hoofdsteden', 'Automerken', 'Snacks uit de snackbar', 'Nederlandse artiesten',
       'Dieren op de boerderij', 'Voetbalclubs', 'Dingen in een badkamer', 'Supermarkten', 'Disney-figuren', 'Groenten',
       'Fruit', 'Kleding', 'Sporten', 'Pokémon', 'Mensen met de naam van een maand', 'Woorden die rijmen op "bier"',
@@ -234,12 +319,14 @@ window.DMM_TEXT = {
       'Achternamen van voetballers', 'Woorden die eindigen op "-ing"', 'Programma\'s op tv', 'Sterrenbeelden', 'Schoolvakken'
     ],
     ondeugend: [
+      'Dingen die je niet tegen je ex zegt', 'Excuses voor een kater', 'Dingen die je niet in je zoekgeschiedenis wil', 'Plekken om iemand te ontmoeten', 'Foute bijnamen', 'Dingen die je dronken koopt',
       'Smoesjes om niet mee te gaan stappen', 'Scheldwoorden zonder vloeken', 'Redenen om het uit te maken',
       'Dingen die je niet op een eerste date zegt', 'Dingen die je doet als je dronken bent', 'Slechte openingszinnen',
       'Plekken om te zoenen', 'Katerkuren', 'Shotjes', 'Dingen die je verbergt voor je ouders', 'Foute hits',
       'Dingen die je in de club kwijtraakt', 'Redenen om te laat te komen', 'Datingapps', 'Smoesjes voor je baas'
     ],
     x: [
+      'Dingen die je in de slaapkamer vindt', 'Woorden die dubbelzinnig klinken', 'Sexy kostuums', 'Dingen die je fluistert',
       'Seksstandjes', 'Plekken om het te doen', 'Woorden voor borsten', 'Turn-ons', 'Dingen in een seksshop',
       'Bijnamen voor het mannelijk lid', 'Fantasieën', 'Dingen die je in bed zegt', 'Afknappers in bed',
       'Sexy beroepen', 'Kledingstukken om uit te trekken', 'Woorden voor seks'

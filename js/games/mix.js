@@ -3,7 +3,7 @@
   'use strict';
   const esc = D.esc, T = D.T;
   const ROUND = 40;
-  const KIND = { o: 'Opdracht', i: 'Iedereen', d: 'Duel', r: 'Nieuwe regel', t: 'Tegen de klok', g: 'Minigame', s: 'Wie is het meest...', n: 'Ik heb nog nooit' };
+  const KIND = { o: 'Opdracht', i: 'Iedereen', d: 'Duel', r: 'Nieuwe regel', t: 'Tegen de klok', g: 'Minigame', s: 'Wie van jullie...', n: 'Ik heb nog nooit' };
   const CLS = { r: 't-regel', g: 't-game', s: 't-stem', n: 't-nooit' };
   const GAMES = {
     duel: { k: 2, q: 'Sneltik-duel! {A} tegen {B}. Leg de telefoon tussen jullie in.', btn: 'Start duel' },
@@ -25,7 +25,7 @@
       const r = Math.random();
       let kind, text, end, level, sec = 0, gm = null;
       if (r < .16) { const x = S.nooitBag(); kind = 'n'; text = 'Ik heb nog nooit ' + x.text + '.'; level = x.level; }
-      else if (r < .32) { const x = S.meestBag(); kind = 's'; text = 'Wie is het meest waarschijnlijk om ' + x.text + '?'; level = x.level; }
+      else if (r < .32) { const x = S.meestBag(); kind = 's'; text = 'Wie van jullie zou ' + x.text + '?'; level = x.level; }
       else {
         const x = S.mixBag(); level = x.level;
         const p = x.text.split('|'); kind = p[0]; text = p[1]; end = p[2];
@@ -65,7 +65,7 @@
     if (c.kind === 'r') foot = 'Geldt voor een paar beurten.';
     const q = fill(c.text, c.names);
     return '<div class="coaster in ' + (CLS[c.kind] || '') + (c.level === 'x' && !CLS[c.kind] ? ' t-heet' : '') + '" data-a="next" role="button" tabindex="0" aria-label="Volgende viltje">' +
-      '<span class="k">' + kind + '</span><div class="q' + (c.text.length > 95 ? ' long' : '') + '">' + q + '</div>' +
+      '<span class="k">' + kind + '</span><div class="q' + (c.text.length > 120 ? ' xl' : c.text.length > 78 ? ' long' : '') + '">' + q + '</div>' +
       (foot ? '<div class="n">' + foot + '</div>' : '') + '</div>';
   }
 
