@@ -1,0 +1,113 @@
+/* Startscherm: spelers, modus, instellingen, spelkeuze */
+(function (D) {
+  'use strict';
+  const esc = D.esc, T = D.T;
+
+  function modeSeg() {
+    return '<div class="seg" role="group" aria-label="Modus">' + ['braaf', 'ondeugend', 'x'].map(m =>
+      '<button data-a="mode" data-v="' + m + '" class="' + (m === 'x' ? 'x' : '') + '" aria-pressed="' + (D.settings.mode === m) + '">' +
+      T.modes[m].name + '<small>' + T.modes[m].sub + '</small></button>').join('') + '</div>';
+  }
+
+  D.homeScreen = {
+    html() {
+      return '<main>' +
+        '<div class="hero"><h1 class="logo">Drink<em>met maten</em></h1>' + D.art('viltje') + '</div>' +
+        '<div class="sec"><span>Maten (' + D.players.length + ')</span>' +
+        (D.players.length > 1 ? '<button data-a="shuffle">Husselen</button>' : '') + '</div>' +
+        '<div class="chips">' + D.players.map((p, i) => '<span class="chip">' + esc(p) +
+          '<button data-a="del" data-v="' + i + '" aria-label="' + esc(p) + ' weghalen">×</button></span>').join('') + '</div>' +
+        '<form class="addrow" id="addf" autocomplete="off"><input id="pname" maxlength="18" placeholder="' + (D.players.length ? 'Nog een maat' : 'Naam van een maat') +
+        '" enterkeyhint="done" aria-label="Naam van een speler"><button class="btn sm" type="submit">Erbij</button></form>' +
+        '<div class="sec"><span>Modus</span></div>' + modeSeg() +
+        '<div class="sec"><span>Kies een spel</span><button data-a="settings">Instellingen</button></div>' +
+        '<div class="games">' + D.games.map(g => '<button class="game" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
+          '<div><i>' + g.tag + '</i><b>' + g.name + '</b><span>' + g.desc + '</span></div></button>').join('') + '</div>' +
+        '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
+        '</main>';
+    },
+    after() {
+      const f = document.getElementById('addf');
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('pname');
+        let n = inp.value.replace(/\s+/g, ' ').trim();
+        if (!n) return;
+        let base = n, k = 2;
+        while (D.players.some(p => p.toLowerCase() === n.toLowerCase())) n = base + ' ' + k++;
+        D.players.push(n); D.saveAll(); D.sfx.tap();
+        D.redraw();
+        const i2 = document.getElementById('pname'); if (i2) i2.focus();
+      });
+    },
+    a: {
+      del(v) { D.players.splice(+v, 1); D.saveAll(); D.sfx.tap(); D.redraw(); },
+      shuffle() { D.players = D.shuffle(D.players); D.saveAll(); D.sfx.flip(); D.redraw(); },
+      async mode(v) {
+        if (v === 'x' && D.settings.mode !== 'x') {
+          const ok = await D.confirm('18+ aanzetten?', 'Pikante vragen en opdrachten. Alleen als iedereen 18+ is en er zin in heeft. Een opdracht weigeren mag altijd: dan drink je.', 'Iedereen is oké', 'Liever niet');
+          if (!ok) return;
+        }
+        D.settings.mode = v; D.saveAll(); D.sfx.tap(); D.redraw();
+      },
+      play(id) {
+        const g = D.games.find(x => x.id === id);
+        if (!g) return;
+        if (D.players.length < g.min) {
+          D.toast('Voeg minstens ' + g.min + ' maten toe');
+          D.vibe(60);
+          const i = document.getElementById('pname'); if (i) { i.focus(); i.parentElement.classList.add('shake'); }
+          return;
+        }
+        D.sfx.tap();
+        g.start();
+      },
+      settings() {
+        const draw = () => '<h2>Instellingen</h2>' +
+          '<div class="set"><span>Geluid</span><button class="tog" data-s="sound" aria-pressed="' + D.settings.sound + '" aria-label="Geluid"></button></div>' +
+          '<div class="set"><span>Trillen</span><button class="tog" data-s="vibe" aria-pressed="' + D.settings.vibe + '" aria-label="Trillen"></button></div>' +
+          '<div class="set"><span>Slokkenteller</span><button class="btn ghost sm" data-s="sips" style="width:auto">Bekijk</button></div>' +
+          '<p style="margin-top:14px">Tip: zet deze site op je beginscherm. Dan opent hij als app, ook zonder internet.</p>' +
+          '<button class="btn sm" data-s="close" style="width:100%">Klaar</button>';
+        D.sheet(draw(), (v, b, close, el) => {
+          if (v === 'sound' || v === 'vibe') { D.settings[v] = !D.settings[v]; D.saveAll(); D.sfx.tap(); if (v === 'vibe') D.vibe(40); el.firstChild.innerHTML = draw(); }
+          if (v === 'sips') { close(); D.openSips(); }
+        });
+      }
+    }
+  };
+
+  /* gedeelde eindscherm-opbouw */
+  D.endScreen = function (title, body, again) {
+    D.show({
+      game: true,
+      html() {
+        return D.bar(title) + '<main>' + body + '<div class="sec"><span>Uitslag van de avond</span></div>' + D.awardsHtml() + '</main>' +
+          '<div class="foot"><button class="btn ghost" data-a="home">Ander spel</button><button class="btn" data-a="again">Nog een keer</button></div>';
+      },
+      a: { again }
+    });
+  };
+
+  /* modus-mix: welke lijsten tellen mee en hoe zwaar */
+  D.modeLists = function (src) {
+    const m = D.settings.mode;
+    if (m === 'braaf') return [[src.braaf, 1]];
+    if (m === 'ondeugend') return [[src.braaf, 1], [src.ondeugend, 1.4]];
+    return [[src.braaf, .7], [src.ondeugend, 1], [src.x, 1.6]];
+  };
+  /* trek uit gewogen lijsten zonder herhaling */
+  D.bag = function (src) {
+    const lists = D.modeLists(src).map(([l, w]) => ({ l: D.shuffle(l), w, i: 0 }));
+    return function next() {
+      const live = lists.filter(x => x.l.length);
+      let tot = live.reduce((a, x) => a + x.w, 0), r = Math.random() * tot;
+      let L = live[0];
+      for (const x of live) { if (r < x.w) { L = x; break; } r -= x.w; }
+      if (L.i >= L.l.length) { L.l = D.shuffle(L.l); L.i = 0; }
+      return { text: L.l[L.i++], level: L === lists[2] ? 'x' : L === lists[1] ? 'ondeugend' : 'braaf' };
+    };
+  };
+
+  document.addEventListener('DOMContentLoaded', () => D.show(D.homeScreen));
+})(window.DMM);

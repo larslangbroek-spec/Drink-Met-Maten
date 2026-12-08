@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drink Met Maten</title>
+<meta name="description" content="Drankspellen voor op één telefoon: Maten Mix, De Bom, Bussen, Paardenrace en Mexen. Namen invoeren en spelen.">
+<meta name="theme-color" content="#2c6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app"><main><h1 class="logo" style="margin-top:40px">Drink<em>met maten</em></h1><p>Laden...</p></main></div>
+<noscript><p style="padding:20px">Zet JavaScript aan om te spelen.</p></noscript>
+<script src="js/content.nl.js"></script>
+<script src="js/art.js"></script>
+<script src="js/core.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/games/mix.js"></script>
+<script src="js/games/bom.js"></script>
+<script src="js/games/bussen.js"></script>
+<script src="js/games/paarden.js"></script>
+<script src="js/games/mexen.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
