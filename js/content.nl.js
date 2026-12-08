@@ -246,11 +246,35 @@ window.DMM_TEXT = {
     ]
   },
 
+  rad: {
+    braaf: [
+      ['Drink 2', 'drink', 2], ['Deel 3 uit', 'give', 3], ['Iedereen 1', 'all', 1], ['Veilig', 'safe', 0],
+      ['Kies een maat', 'mate', 0], ['Waterval', 'fall', 0], ['Drink 3', 'drink', 3], ['Nieuwe regel', 'rule', 0],
+      ['Linkerbuur 2', 'left', 2], ['Deel 5 uit', 'give', 5], ['Rechterbuur 2', 'right', 2], ['Nog een keer', 'again', 0]
+    ],
+    ondeugend: [
+      ['Geheim of 3', 'secret', 3], ['Shotje', 'shot', 0], ['Dans of 3', 'dance', 3]
+    ],
+    x: [
+      ['Flirt of 3', 'flirt', 3], ['Kledingstuk of 4', 'cloth', 4]
+    ],
+    say: {
+      drink: '{A} drinkt {n}.', give: '{A} deelt {n} slokken uit.', all: 'Iedereen drinkt {n}. Proost!', safe: '{A} komt er vanaf. Pfoe.',
+      mate: '{A} kiest een drinkmaat. Die drinkt de rest van het spel mee met {A}.', fall: 'Waterval! {A} begint, je stopt pas als je rechterbuur stopt.',
+      rule: '{A} verzint een nieuwe regel voor de rest van het spel.', left: 'De linkerbuur van {A} drinkt {n}.', right: 'De rechterbuur van {A} drinkt {n}.',
+      again: '{A} mag nog een keer draaien!', secret: '{A} vertelt een geheim of drinkt {n}.', shot: '{A} neemt een shotje (of 4 slokken).',
+      dance: '{A} danst 20 seconden of drinkt {n}.', flirt: '{A} flirt 10 seconden met de linkerbuur of drinkt {n}.', cloth: '{A} doet een kledingstuk uit of drinkt {n}. Sokken tellen.'
+    }
+  },
+
   how: {
     mix: '<ol><li>Leg de telefoon midden op tafel.</li><li>Lees het viltje voor en doe wat er staat. Namen kiest de app.</li><li>Rode viltjes zijn regels: die blijven een paar beurten hangen.</li><li>Roze viltjes zijn minigames op het scherm.</li><li>Na 40 viltjes komt de uitslag.</li></ol>',
     bom: '<ol><li>Je ziet een categorie, bijvoorbeeld "Biermerken".</li><li>Wie de telefoon heeft, noemt iets wat erbij hoort en tikt op <b>Door</b>.</li><li>Geef de telefoon aan de volgende.</li><li>De bom gaat ergens tussen 10 en 45 seconden af. Wie hem dan vasthoudt, drinkt.</li><li>Herhalen of stokken? Dan blijft de bom bij jou.</li></ol>',
     bussen: '<ol><li><b>Ronde 1 t/m 4:</b> iedereen raadt om de beurt: rood of zwart, hoger of lager, binnen of buiten, en of je die soort al hebt. Fout = drinken, goed = uitdelen. Het aantal slokken is het nummer van de ronde.</li><li><b>Piramide:</b> 15 kaarten worden één voor één omgedraaid. Heb je dezelfde waarde in je hand? Dan deel je slokken uit (onderste rij 1, bovenste rij 5) en ben je die kaart kwijt.</li><li><b>De bus:</b> wie de meeste kaarten overhoudt, moet de bus uit. Raad 7 keer achter elkaar goed of de volgende kaart hoger of lager is. Fout? Drinken en opnieuw.</li></ol>',
     paarden: '<ol><li>Iedereen kiest een paard (harten, ruiten, klaveren, schoppen) en zet slokken in. Die drink je meteen.</li><li>Draai kaarten om. Het paard van die soort gaat één vakje vooruit.</li><li>Zijn alle paarden voorbij een zijkaart, dan gaat die open. Dat paard moet één vakje terug.</li><li>Het eerste paard over de streep wint. Wie erop wedde, deelt het dubbele uit van wat hij inzette.</li></ol>',
+    rad: '<ol><li>Wie aan de beurt is, tikt op <b>Draai</b>.</li><li>Het rad bepaalt je lot: drinken, uitdelen, een regel of veilig.</li><li>Daarna gaat de telefoon naar de volgende maat.</li></ol>',
+    beker: '<ol><li>Op tafel staan glazen. In één zit de pech, in één het geluk.</li><li>Om de beurt tik je een glas aan.</li><li>Pech: je drinkt 4 en de ronde is voorbij. Geluk: je deelt 3 uit. Leeg: je bent veilig, de volgende.</li></ol>',
+    vingers: '<ol><li><b>Vingerkiezer:</b> iedereen een vinger op het scherm, de app kiest de pechvogel.</li><li><b>Sneltik-duel:</b> twee maten, elk een helft van het scherm. Wie in 5 seconden het vaakst tikt, wint.</li><li><b>Reactie-duel:</b> wacht tot het scherm geel wordt en tik. Te vroeg is verloren.</li></ol>',
     mexen: '<ol><li>Iedereen gooit om de beurt met twee dobbelstenen. Het hoogste cijfer telt als tiental: 5 en 3 is 53.</li><li>Dubbel is meer waard: twee zessen is 600.</li><li><b>Mex</b> (2 en 1) is het hoogst en verdubbelt de straf.</li><li><b>31</b>: deel 1 slok uit en gooi gratis opnieuw.</li><li>De eerste speler bepaalt hoe vaak (max 3) iedereen mag gooien.</li><li>Laagste score drinkt. Die begint de volgende ronde.</li></ol>'
   }
 };

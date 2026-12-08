@@ -109,7 +109,7 @@
       ds.forEach(d => d.classList.toggle('out', d !== win));
       win.classList.add('win'); D.sfx.boom(); D.vibe([150, 60, 150]);
       help.innerHTML = 'Deze vinger drinkt ' + n + '!<small>Tik om verder te gaan</small>';
-      help.style.display = ''; help.style.inset = 'auto 0 10% 0'; shownAt = performance.now();
+      help.style.display = ''; help.classList.add('res'); shownAt = performance.now();
     }
     o.addEventListener('pointerdown', e => {
       if (e.target.closest('.x')) { o.remove(); if (done) done(); return; }
