@@ -151,3 +151,29 @@
     }, 100);
   };
 })(window.DMM);
+
+/* GEHEIM BEKIJKEN: telefoon gaat rond, ieder ziet alleen zijn eigen geheim.
+   items: [{ name, html }], done: na de laatste */
+(function (D) {
+  'use strict';
+  const esc = D.esc;
+  D.secret = function (title, items, done) {
+    let i = 0, open = false;
+    const scr = {
+      game: true,
+      html() {
+        const it = items[i];
+        return D.bar(title) + '<main>' +
+          (open ? '<div class="turn">Alleen voor<b>' + esc(it.name) + '</b></div><div class="secret in">' + it.html + '</div>'
+            : '<div class="turn">Geef de telefoon aan<b>' + esc(it.name) + '</b></div><div class="secret closed">' + D.art('slot') + '<p>Niet spieken. Alleen ' + esc(it.name) + ' kijkt.</p></div>') +
+          '<div class="note">' + (i + 1) + ' van ' + items.length + '</div></main>' +
+          '<div class="foot">' + (open ? '<button class="btn alt" data-a="hide">Verstoppen en doorgeven</button>' : '<button class="btn" data-a="show">Ik ben ' + esc(it.name) + ', laat zien</button>') + '</div>';
+      },
+      a: {
+        show() { open = true; D.sfx.flip(); D.vibe(30); D.redraw(); },
+        hide() { open = false; i++; D.sfx.tap(); if (i >= items.length) done(); else D.redraw(); }
+      }
+    };
+    D.show(scr);
+  };
+})(window.DMM);

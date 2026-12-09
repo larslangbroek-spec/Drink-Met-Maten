@@ -124,8 +124,11 @@ window.DMM = (function () {
     try { history.pushState({ g: 1 }, ''); } catch (e) { }
     D.wake(true);
     D.show(scr);
-    // de eerste keer meteen de uitleg tonen
-    const seen = store.get('seen', {}), id = scr.id || (scr.help || '').slice(0, 40);
+    D.firstHelp(scr);
+  };
+  /* de eerste keer meteen de uitleg tonen */
+  D.firstHelp = function (scr) {
+    const seen = store.get('seen', {}), id = (scr.help || '').slice(0, 40);
     if (scr.help && !seen[id]) { seen[id] = 1; store.set('seen', seen); setTimeout(() => D.sheet(scr.help), 250); }
   };
   D.home = function (fromPop) {
