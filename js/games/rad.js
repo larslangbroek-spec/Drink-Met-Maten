@@ -25,7 +25,7 @@
       const [bg, fg] = COL[i === n - 1 && n % 4 === 1 ? 2 : i % 4];
       const mid = i * a + a / 2;
       g += '<path d="M' + cx + ' ' + cy + 'L' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'Z" fill="' + bg + '"/>' +
-        '<text transform="rotate(' + (mid - 90) + ' 160 160)" x="' + (cx + r - 14) + '" y="' + (cy + 4) + '" fill="' + fg + '" font-family="Archivo Black,Arial Black,sans-serif" font-size="' + (sg[0].length > 12 ? 10 : 12) + '" text-anchor="end">' + esc(sg[0]) + '</text>';
+        '<text transform="rotate(' + (mid - 90) + ' 160 160)" x="' + (cx + r - 14) + '" y="' + (cy + 4) + '" fill="' + fg + '" font-family="Archivo Black,Arial Black,sans-serif" font-size="' + (sg[0].length > 12 ? 10 : 12) + '" text-anchor="end">' + esc(sg[3] ? sg[0].replace(/\d+$/, k => D.x(+k)) : sg[0]) + '</text>';
     });
     let pegs = '';
     for (let i = 0; i < n; i++) { const t = (i * a - 90) * Math.PI / 180; pegs += '<circle cx="' + (cx + 143 * Math.cos(t)).toFixed(1) + '" cy="' + (cy + 143 * Math.sin(t)).toFixed(1) + '" r="3.5" fill="#f3ead3"/>'; }

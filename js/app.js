@@ -20,6 +20,8 @@
         '<form class="addrow" id="addf" autocomplete="off"><input id="pname" maxlength="18" placeholder="' + (D.players.length ? 'Nog een maat' : 'Naam van een maat') +
         '" enterkeyhint="done" aria-label="Naam van een speler"><button class="btn sm" type="submit">Erbij</button></form>' +
         '<div class="sec"><span>Modus</span></div>' + modeSeg() +
+        '<button class="xtreme" data-a="extreme" aria-pressed="' + !!D.settings.extreme + '"><span class="xi">x' + D.XF + '</span><span><b>Extreme modus</b><small>' +
+        (D.settings.extreme ? 'Aan: alle slokken keer ' + D.XF : 'Uit: tik voor dubbele slokken bij alles') + '</small></span><i class="tog" aria-hidden="true"></i></button>' +
         '<div class="sec"><span>Kies een spel</span><button data-a="settings">Instellingen</button></div>' +
         '<div class="games">' + D.games.map(g => '<button class="game" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
           '<div><i>' + g.tag + '</i><b>' + g.name + '</b><span>' + g.desc + '</span></div></button>').join('') + '</div>' +
@@ -49,6 +51,14 @@
           if (!ok) return;
         }
         D.settings.mode = v; D.saveAll(); D.sfx.tap(); D.redraw();
+      },
+      async extreme() {
+        if (!D.settings.extreme) {
+          const ok = await D.confirm('Extreme modus?', 'Alle slokken in elk spel worden verdubbeld. Ken je grens: water mag altijd.', 'Kom maar op', 'Toch niet');
+          if (!ok) return;
+          D.sfx.boom(); D.vibe([120, 60, 120]);
+        } else D.sfx.tap();
+        D.settings.extreme = !D.settings.extreme; D.saveAll(); D.redraw();
       },
       play(id) {
         const g = D.games.find(x => x.id === id);

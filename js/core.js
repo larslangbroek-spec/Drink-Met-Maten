@@ -12,7 +12,7 @@ window.DMM = (function () {
   };
   D.store = store;
   D.players = store.get('players', []);
-  D.settings = Object.assign({ mode: 'braaf', sound: true, vibe: true }, store.get('settings', {}));
+  D.settings = Object.assign({ mode: 'braaf', sound: true, vibe: true, extreme: false }, store.get('settings', {}));
   D.sips = store.get('sips', {});
   D.saveAll = () => { store.set('players', D.players); store.set('settings', D.settings); store.set('sips', D.sips); };
 
@@ -26,6 +26,29 @@ window.DMM = (function () {
   D.sleep = ms => new Promise(r => setTimeout(r, ms));
   D.plural = (n, one, more) => n + ' ' + (n === 1 ? one : more);
   D.slok = n => D.plural(n, 'slok', 'slokken');
+  /* Extreme modus: alle slokken x2. D.x(n) rekent om, D.xt(html) past teksten aan. */
+  D.XF = 2;
+  D.x = n => D.settings.extreme ? n * D.XF : n;
+  const WN = { 'één': 1, 'een': 1, 'twee': 2, 'drie': 3, 'vier': 4, 'vijf': 5 };
+  const NUM = '(<b>)?(\\d+)(</b>)?';
+  const XRE = new RegExp(
+    '((?:[Dd]rink(?:t|en)?|[Dd]eel(?:t)?|[Nn]eem(?:t)?)(?:\\s+(?:er|je|jij|hij|ze|allebei|samen|zelf|nog|dan|<u>[^<]*</u>))*\\s+)' + NUM + '(?![\\d.,]\\d)' +
+    '|' + NUM + '(\\s+(?:extra\\s+)?)(slok(?:je|jes|ken)?|drinkt|drinken)\\b' +
+    '|\\b([Éé]én|[Ee]en|[Tt]wee|[Dd]rie|[Vv]ier|[Vv]ijf)\\s+(slok|slokken)\\b', 'g');
+  D.xt = function (h) {
+    if (!D.settings.extreme || typeof h !== 'string') return h;
+    return h.replace(XRE, (m, pre, b1, n1, e1, b2, n2, e2, sp, w, wn) => {
+      if (pre != null) return pre + (b1 || '') + (+n1 * D.XF) + (e1 || '');
+      if (n2 != null) {
+        const v = +n2 * D.XF;
+        const word = /^slok/.test(w) ? (w === 'slok' ? 'slokken' : w === 'slokje' ? 'slokjes' : w) : w;
+        return (b2 ? '<b>' + v + '</b>' : v) + sp + word;
+      }
+      return (WN[wn.toLowerCase()] * D.XF) + ' slokken';
+    });
+  };
+  /* getal dat niet meer verdubbeld mag worden (totalen) */
+  D.slokVast = n => n + '<!---->' + (n === 1 ? ' slok' : ' slokken');
 
   /* eerlijk namen kiezen: wie lang niet gekozen is, heeft meer kans */
   const lastPicked = {};
@@ -103,7 +126,7 @@ window.DMM = (function () {
   };
   D.redraw = function () {
     if (!cur) return;
-    app.innerHTML = cur.html();
+    app.innerHTML = D.xt(cur.html());
     if (cur.after) cur.after();
   };
   D.current = () => cur;
@@ -152,7 +175,7 @@ window.DMM = (function () {
   D.bar = function (title, opt) {
     opt = opt || {};
     return '<div class="bar"><button class="ib" data-a="' + (opt.back || 'home') + '" aria-label="Stoppen">' + D.icon(opt.back ? 'back' : 'x') + '</button>' +
-      '<h1>' + esc(title) + '</h1>' +
+      '<h1>' + esc(title) + (D.settings.extreme ? '<span class="xb">x' + D.XF + '</span>' : '') + '</h1>' +
       (opt.help ? '<button class="ib" data-a="help" aria-label="Uitleg">' + D.icon('help') + '</button>' : '') +
       '<button class="ib" data-a="sips" aria-label="Slokkenteller">' + D.icon('glass') + '<span class="cnt" id="sipcnt">' + D.totalSips() + '</span></button></div>';
   };
@@ -182,14 +205,14 @@ window.DMM = (function () {
   /* ---------- meldingen en vensters ---------- */
   D.toast = function (msg, ms) {
     const t = document.createElement('div');
-    t.className = 'toast'; t.textContent = msg;
+    t.className = 'toast'; t.textContent = D.xt(msg);
     document.body.appendChild(t);
     setTimeout(() => t.remove(), ms || 2200);
   };
   D.sheet = function (inner, onClick) {
     const s = document.createElement('div');
     s.className = 'sheet';
-    s.innerHTML = '<div role="dialog" aria-modal="true">' + inner + '</div>';
+    s.innerHTML = '<div role="dialog" aria-modal="true">' + D.xt(inner) + '</div>';
     const close = () => { s.remove(); };
     s.addEventListener('click', e => {
       if (e.target === s) return close();
@@ -218,8 +241,9 @@ window.DMM = (function () {
   };
 
   /* ---------- slokkenteller ---------- */
-  D.drink = function (name, n) {
+  D.drink = function (name, n, raw) {
     if (!name || !n) return;
+    if (!raw) n = D.x(n);
     D.sips[name] = Math.max(0, (D.sips[name] || 0) + n);
     store.set('sips', D.sips);
     const c = document.getElementById('sipcnt');
@@ -236,7 +260,7 @@ window.DMM = (function () {
   }
   D.openSips = function () {
     const sh = D.sheet(sipsHtml(), async (v, b, close, el) => {
-      if (v === 'plus' || v === 'min') { D.drink(b.dataset.p, v === 'plus' ? 1 : -1); D.sfx.tap(); el.firstChild.innerHTML = sipsHtml(); }
+      if (v === 'plus' || v === 'min') { D.drink(b.dataset.p, v === 'plus' ? 1 : -1, true); D.sfx.tap(); el.firstChild.innerHTML = D.xt(sipsHtml()); }
       if (v === 'reset') { close(); if (await D.confirm('Teller op nul?', 'Alle slokken van deze avond worden gewist.', 'Op nul')) { D.sips = {}; store.set('sips', D.sips); D.redraw(); } }
     });
     return sh;
@@ -248,8 +272,8 @@ window.DMM = (function () {
     if (!ps.length) return '';
     const sorted = ps.slice().sort((a, b) => (D.sips[b] || 0) - (D.sips[a] || 0));
     const top = sorted[0], low = sorted[sorted.length - 1];
-    let h = '<div class="award">' + D.art('kroon') + '<div><b>Dorstigste maat: ' + esc(top) + '</b><span>' + D.slok(D.sips[top] || 0) + ' vanavond</span></div></div>';
-    if (sorted.length > 1 && low !== top) h += '<div class="award">' + D.art('glas') + '<div><b>Waterdrinker: ' + esc(low) + '</b><span>' + D.slok(D.sips[low] || 0) + '. Verdacht weinig.</span></div></div>';
+    let h = '<div class="award">' + D.art('kroon') + '<div><b>Dorstigste maat: ' + esc(top) + '</b><span>' + D.slokVast(D.sips[top] || 0) + ' vanavond</span></div></div>';
+    if (sorted.length > 1 && low !== top) h += '<div class="award">' + D.art('glas') + '<div><b>Waterdrinker: ' + esc(low) + '</b><span>' + D.slokVast(D.sips[low] || 0) + '. Verdacht weinig.</span></div></div>';
     return h;
   };
 

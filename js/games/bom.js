@@ -45,7 +45,7 @@
     D.sfx.boom(); D.vibe([400, 100, 400]);
     const o = document.createElement('div');
     o.className = 'boom';
-    o.innerHTML = '<div><b>BOEM!</b><p>' + esc(who) + ' drinkt ' + S.sips + '</p><button class="btn gold" id="bomok" style="width:min(80vw,320px)">Volgende ronde</button></div>';
+    o.innerHTML = '<div><b>BOEM!</b><p>' + esc(who) + ' drinkt ' + D.x(S.sips) + '</p><button class="btn gold" id="bomok" style="width:min(80vw,320px)">Volgende ronde</button></div>';
     document.body.appendChild(o);
     o.querySelector('#bomok').addEventListener('click', () => {
       o.remove(); S.phase = 'ready'; S.cat = S.catBag().text; D.sfx.tap(); D.redraw();

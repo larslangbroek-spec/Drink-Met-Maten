@@ -6,7 +6,7 @@
 
   function overlay(cls, html) {
     const o = document.createElement('div');
-    o.className = cls; o.innerHTML = html;
+    o.className = cls; o.innerHTML = D.xt(html);
     document.body.appendChild(o);
     return o;
   }
@@ -108,7 +108,7 @@
       const win = ds[(k + steps - 1) % ds.length];
       ds.forEach(d => d.classList.toggle('out', d !== win));
       win.classList.add('win'); D.sfx.boom(); D.vibe([150, 60, 150]);
-      help.innerHTML = 'Deze vinger ' + (n ? 'drinkt ' + n : 'neemt een shotje') + '!<small>Tik om verder te gaan</small>';
+      help.innerHTML = 'Deze vinger ' + (n ? 'drinkt ' + D.x(n) : 'neemt een shotje') + '!<small>Tik om verder te gaan</small>';
       help.style.display = ''; help.classList.add('res'); shownAt = performance.now();
     }
     o.addEventListener('pointerdown', e => {
