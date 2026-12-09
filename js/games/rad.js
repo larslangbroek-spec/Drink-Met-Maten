@@ -5,14 +5,16 @@
   const COL = [['#c8102e', '#fff'], ['#f8f1de', '#17402e'], ['#2c6b4f', '#f3ead3'], ['#e8b04b', '#1a1a1a']];
   let S;
 
+  /* elk rad krijgt 12 vakken uit de pot, passend bij de modus */
   function segs() {
-    const m = D.settings.mode, R = T.rad;
-    let s = R.braaf.slice();
-    if (m !== 'braaf') s = s.concat(R.ondeugend);
-    if (m === 'x') s = s.concat(R.x);
-    return D.shuffle(s);
+    const m = D.settings.mode, R = T.rad, sh = D.shuffle;
+    let out;
+    if (m === 'braaf') out = sh(R.braaf).slice(0, 12);
+    else if (m === 'ondeugend') out = sh(R.braaf).slice(0, 7).concat(sh(R.ondeugend).slice(0, 5));
+    else out = sh(R.braaf).slice(0, 5).concat(sh(R.ondeugend).slice(0, 4), sh(R.x).slice(0, 3));
+    return sh(out);
   }
-  function newGame() { S = { segs: segs(), rot: 0, p: D.rnd(D.players.length), spinning: false, res: null, spins: 0 }; }
+  function newGame() { S = { segs: segs(), rot: 0, p: D.rnd(D.players.length), spinning: false, res: null, spins: 0, dbl: false }; }
 
   function wheel() {
     const n = S.segs.length, a = 360 / n, r = 150, cx = 160, cy = 160;
@@ -50,15 +52,21 @@
     for (let i = 0; i < 34; i++) { const d = 40 + Math.pow(i / 34, 3) * 380; t += d; setTimeout(() => D.sfx.tick(i % 2), t); }
     await D.sleep(4300);
     S.spinning = false;
-    const sg = S.segs[target], who = D.players[S.p], n2 = sg[2];
+    const sg = S.segs[target], who = D.players[S.p], dbl = S.dbl;
     const L = D.players[(S.p - 1 + D.players.length) % D.players.length], R = D.players[(S.p + 1) % D.players.length];
-    const txt = T.rad.say[sg[1]].replace(/\{A\}/g, who).replace(/\{n\}/g, n2);
-    if (sg[1] === 'drink') D.drink(who, n2);
-    if (sg[1] === 'all') D.players.forEach(p => D.drink(p, n2));
-    if (sg[1] === 'left' && D.players.length > 1) D.drink(L, n2);
-    if (sg[1] === 'right' && D.players.length > 1) D.drink(R, n2);
-    if (sg[1] === 'safe' || sg[1] === 'give') D.sfx.good(); else if (sg[1] === 'again') D.sfx.win(); else { D.sfx.bad(); D.vibe(120); }
-    S.res = { txt, again: sg[1] === 'again', label: sg[0] };
+    const other = D.who(1, [who])[0] || who;
+    const n2 = sg[3] * (dbl ? 2 : 1);
+    let txt = sg[1].replace(/\{A\}/g, who).replace(/\{B\}/g, other);
+    txt = txt.replace(/drinkt (\d+)/, (m, k) => 'drinkt ' + (+k * (dbl ? 2 : 1)));
+    if (dbl) txt = 'DUBBEL! ' + txt;
+    S.dbl = sg[0] === 'Dubbel';
+    if (sg[2] === 'A') D.drink(who, n2);
+    if (sg[2] === 'all') D.players.forEach(p => D.drink(p, n2));
+    if (sg[2] === 'L' && D.players.length > 1) D.drink(L, n2);
+    if (sg[2] === 'R' && D.players.length > 1) D.drink(R, n2);
+    const good = /Veilig|Jackpot|Deel|Nog een keer/.test(sg[0]);
+    if (sg[0] === 'Jackpot' || sg[0] === 'Nog een keer') { D.sfx.win(); D.confetti(); } else if (good) D.sfx.good(); else { D.sfx.bad(); D.vibe(120); }
+    S.res = { txt, again: sg[0] === 'Nog een keer', label: sg[0] };
     D.redraw();
   }
 
@@ -73,13 +81,18 @@
     },
     a: {
       spin,
-      next() { S.p = (S.p + 1) % D.players.length; S.res = null; D.sfx.tap(); D.redraw(); }
+      next() {
+        S.p = (S.p + 1) % D.players.length; S.res = null; D.sfx.tap();
+        // na elke volle ronde een nieuw rad met andere vakken
+        if (S.spins >= D.players.length) { S.spins = 0; S.segs = segs(); D.toast('Nieuw rad, nieuwe ellende'); }
+        D.redraw();
+      }
     }
   };
 
   D.games.push({
     id: 'rad', name: 'Rad van Pech', art: 'rad', min: 2, tag: 'draaien',
-    desc: 'Draai om de beurt aan het rad. Drinken, uitdelen, een regel of net veilig.',
+    desc: 'Draai om de beurt. Shotjes, roasts, jackpots en ellende. Elke ronde een nieuw rad.',
     start() { newGame(); D.startGame(screen); }
   });
 })(window.DMM);

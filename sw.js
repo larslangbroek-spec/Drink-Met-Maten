@@ -1,7 +1,7 @@
 /* Offline spelen: bewaar de bestanden van de site. Verhoog VERSION bij elke wijziging. */
-const VERSION = 'dmm-v2';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/content.nl.js', 'js/art.js', 'js/core.js', 'js/minigames.js',
-  'js/games/mix.js', 'js/games/bom.js', 'js/games/bussen.js', 'js/games/paarden.js', 'js/games/mexen.js', 'js/games/rad.js', 'js/games/beker.js', 'js/games/vingers.js', 'js/app.js',
+const VERSION = 'dmm-v3';
+const FILES = ['./', 'index.html', 'css/style.css', 'js/content.nl.js', 'js/content.chaos.nl.js', 'js/art.js', 'js/core.js', 'js/minigames.js',
+  'js/games/mix.js', 'js/games/chaos.js', 'js/games/bom.js', 'js/games/paarden.js', 'js/games/rad.js', 'js/games/beker.js', 'js/games/vingers.js', 'js/app.js',
   'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png', 'img/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

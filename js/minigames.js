@@ -87,9 +87,9 @@
 
   /* VINGERKIEZER: iedereen een vinger op het scherm, de app kiest */
   D.mini.vinger = function (n, done) {
-    n = n || 2;
+    n = n == null ? 2 : n;
     const o = overlay('fingers', '<button class="ib x" aria-label="Sluiten">' + D.icon('x') + '</button>' +
-      '<div class="help">Iedereen één vinger op het scherm<small>Houd vast. De app kiest wie er ' + D.slok(n) + ' drinkt.</small></div>');
+      '<div class="help">Iedereen één vinger op het scherm<small>Houd vast. De app kiest wie er ' + (n ? D.slok(n) : 'een shotje') + ' drinkt.</small></div>');
     const help = o.querySelector('.help');
     const pts = new Map(); let wait = null, chosen = false, shownAt = 0;
     const dot = (x, y) => { const d = document.createElement('div'); d.className = 'dot'; d.style.left = x + 'px'; d.style.top = y + 'px'; o.appendChild(d); return d; };
@@ -108,7 +108,7 @@
       const win = ds[(k + steps - 1) % ds.length];
       ds.forEach(d => d.classList.toggle('out', d !== win));
       win.classList.add('win'); D.sfx.boom(); D.vibe([150, 60, 150]);
-      help.innerHTML = 'Deze vinger drinkt ' + n + '!<small>Tik om verder te gaan</small>';
+      help.innerHTML = 'Deze vinger ' + (n ? 'drinkt ' + n : 'neemt een shotje') + '!<small>Tik om verder te gaan</small>';
       help.style.display = ''; help.classList.add('res'); shownAt = performance.now();
     }
     o.addEventListener('pointerdown', e => {

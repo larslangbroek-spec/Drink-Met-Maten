@@ -1,37 +1,30 @@
-/* SNELLE VINGERS: de minigames los te spelen */
+/* VINGERKIEZER: iedereen een vinger op het scherm, de app kiest de pechvogel */
 (function (D) {
   'use strict';
-  const esc = D.esc, T = D.T;
+  const T = D.T;
+  const STRAF = [[1, '1 slok'], [2, '2 slokken'], [3, '3 slokken'], [5, '5 slokken'], [0, 'Shotje']];
   let S;
-  const GAMES = [
-    ['vinger', 'Vingerkiezer', 'Iedereen een vinger op het scherm. De app kiest wie er 2 drinkt.'],
-    ['duel', 'Sneltik-duel', 'Twee maten, elk een helft. Wie in 5 seconden het vaakst tikt, wint.'],
-    ['reactie', 'Reactie-duel', 'Tik als het scherm geel wordt. Te vroeg is verloren.']
-  ];
-  const pair = () => { S.pair = D.who(2); };
 
   const screen = {
-    help: '<h2>Snelle Vingers</h2><div class="howto">' + T.how.vingers + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: '<h2>Vingerkiezer</h2><div class="howto">' + T.how.vingers + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
     html() {
-      return D.bar('Snelle Vingers', { help: true }) + '<main>' +
-        '<div class="turn">Volgend duel<b>' + esc(S.pair[0]) + ' tegen ' + esc(S.pair[1]) + '</b></div>' +
-        '<button class="btn ghost sm" data-a="pair">Andere maten</button>' +
-        '<div class="games">' + GAMES.map(g => '<button class="game" data-a="play" data-v="' + g[0] + '">' + D.art(g[0] === 'vinger' ? 'hand' : g[0] === 'duel' ? 'tik' : 'bliksem') +
-          '<div><b>' + g[1] + '</b><span>' + g[2] + '</span></div></button>').join('') + '</div></main>';
+      return D.bar('Vingerkiezer', { help: true }) + '<main>' +
+        '<div class="turn">Iedereen een vinger op het scherm<b>Wie is de pechvogel?</b></div>' +
+        '<div style="display:grid;place-items:center;padding:10px 0">' + D.art('hand').replace('viewBox', 'style="width:150px;height:150px" viewBox') + '</div>' +
+        '<div class="sec"><span>Straf</span></div><div class="seg" style="grid-template-columns:repeat(5,minmax(0,1fr))">' +
+        STRAF.map(([n, l]) => '<button data-a="straf" data-v="' + n + '" aria-pressed="' + (S.n === n) + '">' + l.replace(' ', '<small>') + (l.includes(' ') ? '</small>' : '') + '</button>').join('') + '</div>' +
+        (S.rounds ? '<div class="msg">' + D.plural(S.rounds, 'pechvogel', 'pechvogels') + ' gekozen deze ronde.</div>' : '') +
+        '</main><div class="foot"><button class="btn" data-a="go" style="min-height:72px;font-size:22px">Vingers erop!</button></div>';
     },
     a: {
-      pair() { pair(); D.sfx.flip(); D.redraw(); },
-      play(v) {
-        const again = () => { pair(); D.redraw(); };
-        if (v === 'vinger') D.mini.vinger(2, () => D.redraw());
-        else D.mini[v](S.pair[0], S.pair[1], again);
-      }
+      straf(v) { S.n = +v; D.store.set('vingerStraf', S.n); D.sfx.tap(); D.redraw(); },
+      go() { D.mini.vinger(S.n, () => { S.rounds++; D.redraw(); }); }
     }
   };
 
   D.games.push({
-    id: 'vingers', name: 'Snelle Vingers', art: 'tik', min: 2, tag: 'minigames',
-    desc: 'Vingerkiezer, sneltik-duel en reactie-duel. Wie is het snelst?',
-    start() { S = {}; pair(); D.startGame(screen); }
+    id: 'vingers', name: 'Vingerkiezer', art: 'hand', min: 0, tag: 'iedereen tegelijk',
+    desc: 'Iedereen een vinger op het scherm. De app kiest wie er moet drinken.',
+    start() { S = { n: D.store.get('vingerStraf', 2), rounds: 0 }; D.startGame(screen); }
   });
 })(window.DMM);

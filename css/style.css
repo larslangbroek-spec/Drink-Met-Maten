@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--felt);color:var(--ivory2);font:17px/1.5 var(--body);overflow-x:clip;
+body{margin:0;background:var(--felt);color:var(--ivory2);font:18px/1.5 var(--body);overflow-x:clip;
   -webkit-user-select:none;user-select:none;overscroll-behavior:none}
 #app{min-height:100%;min-height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;
   background:radial-gradient(130% 700px at 50% 0%,var(--felt2),var(--felt) 70%) no-repeat,var(--felt);
@@ -84,8 +84,8 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
   border-left:5px solid var(--red);text-align:left;min-height:84px;transition:transform .1s}
 .game:active{transform:scale(.98)}
 .game svg{width:52px;height:52px;flex:none}
-.game b{display:block;font:21px/1.1 var(--slab);color:var(--ivory2);font-weight:400}
-.game span{display:block;font-size:14px;color:var(--muted);line-height:1.3;margin-top:3px}
+.game b{display:block;font:23px/1.1 var(--slab);color:var(--ivory2);font-weight:400}
+.game span{display:block;font-size:16px;color:var(--muted);line-height:1.3;margin-top:3px}
 .game i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:4px}
 .note{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0}
 
@@ -111,23 +111,23 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
 /* turn banner */
-.turn{text-align:center;font-size:15px;color:var(--muted)}
-.turn b{display:block;font:30px/1.1 var(--slab);color:var(--ivory2);margin-top:2px;overflow-wrap:anywhere}
-.msg{background:rgba(0,0,0,.28);border-radius:14px;padding:12px 14px;text-align:center;font-size:17px;line-height:1.35}
+.turn{text-align:center;font-size:17px;color:var(--muted)}
+.turn b{display:block;font:34px/1.1 var(--slab);color:var(--ivory2);margin-top:2px;overflow-wrap:anywhere}
+.msg{background:rgba(0,0,0,.28);border-radius:14px;padding:12px 14px;text-align:center;font-size:19px;line-height:1.35}
 .msg b{color:var(--gold)}
 .msg.good{background:rgba(232,176,75,.18);border:2px solid var(--gold)}
 .msg.bad{background:rgba(200,16,46,.25);border:2px solid var(--red)}
 
 /* coaster (bierviltje) prompt card */
-.coaster{width:min(86vw,360px);aspect-ratio:1;margin:auto;border-radius:50%;background:var(--yellow);color:var(--ink);
+.coaster{width:min(92vw,400px);aspect-ratio:1;margin:auto;border-radius:50%;background:var(--yellow);color:var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:11%;position:relative;
   box-shadow:7px 7px 0 var(--pink);outline:2.5px dashed var(--ink);outline-offset:-16px;
   background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.4px);background-size:6px 6px}
 .coaster .k{font:700 13px var(--body);background:var(--ink);color:var(--yellow);padding:3px 12px;border-radius:99px;margin-bottom:10px}
-.coaster .q{font:clamp(17px,5vw,22px)/1.18 var(--block);text-wrap:balance;overflow-wrap:anywhere}
-.coaster .q.long{font-size:clamp(15px,4.4vw,19px)}
-.coaster .q.xl{font-size:clamp(14px,3.9vw,17px)}
-.coaster .n{font:700 15px var(--body);margin-top:10px}
+.coaster .q{font:clamp(19px,5.6vw,25px)/1.16 var(--block);text-wrap:balance;overflow-wrap:anywhere}
+.coaster .q.long{font-size:clamp(17px,4.9vw,21px)}
+.coaster .q.xl{font-size:clamp(15px,4.3vw,19px)}
+.coaster .n{font:700 16px var(--body);margin-top:10px}
 .coaster.t-regel{background-color:var(--ivory);box-shadow:7px 7px 0 var(--red)}
 .coaster.t-regel .k{background:var(--red);color:#fff}
 .coaster.t-stem{background-color:var(--gold)}
@@ -139,7 +139,7 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 @keyframes in{0%{transform:rotate(-14deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 
 .rules{display:grid;gap:6px}
-.rules div{display:flex;gap:12px;align-items:center;background:rgba(200,16,46,.22);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.3}
+.rules div{display:flex;gap:12px;align-items:center;background:rgba(200,16,46,.22);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.3}
 .rules div b{color:var(--gold);white-space:nowrap}
 
 /* progress */
@@ -151,7 +151,7 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 .sheet>div{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--felt);border-radius:22px 22px 0 0;
   padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:3px solid var(--gold);animation:up .25s ease-out}
 .sheet h2{font:24px/1.1 var(--slab);margin-bottom:10px}
-.sheet p{margin:0 0 12px;color:var(--muted)}
+.sheet p{margin:0 0 12px;color:var(--muted);font-size:17px}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px)}}
 .sips{display:grid;gap:8px;margin:8px 0 14px}
 .sips>div{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 6px 6px 14px}
@@ -277,7 +277,7 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 1.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
-.howto{font-size:15px;line-height:1.45;color:var(--ivory2)}
+.howto{font-size:17px;line-height:1.45;color:var(--ivory2)}
 .howto ol{padding-left:20px;margin:6px 0}
 .howto li{margin:4px 0}
 
@@ -305,3 +305,34 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 @keyframes wob{25%{transform:translateX(-10px) rotate(-5deg)}75%{transform:translateX(10px) rotate(5deg)}}
 .zone.go .big,.zone.go b{color:var(--ink)}
 .fingers .help.res{inset:calc(70px + env(safe-area-inset-top)) 16px auto 16px!important;background:rgba(14,42,30,.9);border-radius:16px;border:2px solid var(--gold)}
+.bomb.small{width:min(40vw,150px)}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:10px}
+.names .btn{min-height:64px;font-size:20px;overflow-wrap:anywhere;line-height:1.1}
+
+/* chaoskaarten */
+.ccard{position:relative;width:min(84vw,340px);min-height:min(100vw,400px);margin:4px auto 6px;border-radius:18px;background:var(--ivory);color:var(--ink);
+  padding:44px 26px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+  box-shadow:0 8px 0 rgba(0,0,0,.25);border:3px solid var(--red)}
+.ccard.back{background:var(--red);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 5px,transparent 5px 12px);border:10px solid var(--ivory)}
+.ccard .cr{position:absolute;top:10px;left:14px;font:30px/1 var(--slab);color:var(--red)}
+.ccard .cr2{top:auto;left:auto;bottom:10px;right:14px;transform:rotate(180deg)}
+.ccard .ck{font:700 13px var(--body);background:var(--red);color:#fff;padding:3px 12px;border-radius:99px}
+.ccard h3{font:clamp(26px,8vw,34px)/1.05 var(--slab);margin:2px 0}
+.ccard p{margin:0;font-size:clamp(18px,5.2vw,21px);line-height:1.3;font-weight:700}
+.ccard p.cn{font-weight:400;font-size:17px;color:#444}
+.ccard .cc{font-size:13px;font-weight:700;color:var(--red);border-top:1.5px dashed currentColor;padding-top:6px;margin-top:4px}
+.ccard.k-now{border-color:var(--gold)}.ccard.k-now .ck{background:var(--gold);color:var(--ink)}.ccard.k-now .cr{color:#a8762a}
+.ccard.k-chaos{border-color:var(--pink);background:var(--yellow);box-shadow:7px 7px 0 var(--pink)}.ccard.k-chaos .ck{background:var(--ink);color:var(--yellow)}.ccard.k-chaos .cr{color:var(--ink)}
+.table{display:grid;gap:6px}
+.table>div{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px}
+.table>div.me{outline:2px solid var(--gold)}
+.table>div>b{width:5.5em;flex:none;overflow-wrap:anywhere;line-height:1.15}
+.tc{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 11px;border-radius:9px;background:var(--ivory);color:var(--ink);font-weight:700;font-size:15px;border-left:4px solid var(--red)}
+.tchip i{font-style:normal;font-size:12px;background:var(--felt);color:var(--ivory2);border-radius:6px;padding:1px 6px}
+.table .none{color:var(--muted);font-size:14px}
+.infl{background:var(--pink);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:13px}
+.combo{text-align:center;margin-bottom:8px}
+.combo span{display:inline-block;font:22px var(--block);color:var(--yellow);text-shadow:3px 3px 0 var(--pink);transform:rotate(-4deg)}
+.combo h2{font-size:28px;margin-top:4px}
+.rules div b{flex:none}
