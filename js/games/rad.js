@@ -71,10 +71,10 @@
   }
 
   const screen = {
-    help: '<h2>Rad van Pech</h2><div class="howto">' + T.how.rad + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: '<h2>Fien Rad</h2><div class="howto">' + T.how.rad + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
     html() {
       const who = D.players[S.p];
-      return D.bar('Rad van Pech', { help: true }) + '<main><div class="turn">' + (S.res ? S.res.label : 'Aan de beurt') + '<b>' + esc(who) + '</b></div>' + wheel() +
+      return D.bar('Fien Rad', { help: true }) + '<main><div class="turn">' + (S.res ? S.res.label : 'Aan de beurt') + '<b>' + esc(who) + '</b></div>' + wheel() +
         '<div class="msg wres' + (S.res ? ' pop good' : '') + '">' + (S.res ? esc(S.res.txt) : 'Tik op draai en hou je glas vast.') + '</div></main>' +
         '<div class="foot">' + (S.res && !S.res.again ? '<button class="btn" data-a="next">Volgende: ' + esc(D.players[(S.p + 1) % D.players.length]) + '</button>' :
           '<button class="btn" data-a="spin">Draai!</button>') + '</div>';
@@ -91,7 +91,7 @@
   };
 
   D.games.push({
-    id: 'rad', name: 'Rad van Pech', art: 'rad', min: 2, tag: 'draaien',
+    id: 'rad', name: 'Fien Rad', art: 'rad', min: 2, tag: 'draaien',
     desc: 'Draai om de beurt. Shotjes, roasts, jackpots en ellende. Elke ronde een nieuw rad.',
     start() { newGame(); D.startGame(screen); }
   });

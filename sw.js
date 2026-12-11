@@ -1,5 +1,5 @@
 /* Offline spelen: bewaar de bestanden van de site. Verhoog VERSION bij elke wijziging. */
-const VERSION = 'dmm-v5';
+const VERSION = 'dmm-v6';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/content.nl.js', 'js/content.chaos.nl.js', 'js/content.extra.nl.js', 'js/art.js', 'js/core.js', 'js/minigames.js',
   'js/games/mix.js', 'js/games/chaos.js', 'js/games/verrader.js', 'js/games/missies.js', 'js/games/bom.js', 'js/games/paarden.js', 'js/games/rad.js', 'js/games/beker.js', 'js/games/vingers.js', 'js/app.js',
   'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png', 'img/icon-512.png'];

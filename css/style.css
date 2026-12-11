@@ -369,3 +369,10 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 .bar h1 .xb{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:8px;background:var(--red);color:#fff;font-family:'Archivo Black',sans-serif;font-size:13px;vertical-align:middle;transform:rotate(-4deg)}
 @media (prefers-reduced-motion:reduce){.xtreme[aria-pressed=true] .xi{animation:none}}
 .xtreme[aria-pressed=true] .tog{background:#1a1a1a}.xtreme[aria-pressed=true] .tog::after{left:28px;background:var(--yellow)}
+/* chaoskaarten: plotwending en tafelwet */
+.twist{margin:12px auto 0;max-width:340px;background:var(--yellow);color:#1a1a1a;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.35;box-shadow:4px 4px 0 var(--pink);transform:rotate(-1.2deg);animation:twin .45s cubic-bezier(.2,1.6,.4,1) both .35s}
+.twist .tl,.law .tl{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+@keyframes twin{from{opacity:0;transform:scale(.6) rotate(6deg)}}
+.law{margin:16px 0 0;border:2px solid var(--gold);border-radius:12px;padding:9px 13px;font-size:16px;line-height:1.35;color:var(--ivory);background:rgba(0,0,0,.22)}
+.law .tl{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.twist{animation:none}}
