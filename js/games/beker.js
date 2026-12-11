@@ -21,17 +21,19 @@
   };
   const under = k => '<svg viewBox="0 0 60 70" aria-hidden="true">' + (IC[k] || IC.leeg) + '</svg>';
 
-  function pool() {
+  /* n bekers vullen: elke ronde andere dingen, en niet steeds hetzelfde over rondes heen */
+  function pool(n) {
     const m = D.settings.mode, B = T.beker;
-    let p = B.braaf.slice();
-    if (m !== 'braaf') p = p.concat(B.ondeugend, B.ondeugend);
-    if (m === 'x') p = p.concat(B.x, B.x);
+    let p;
+    if (m === 'braaf') p = D.take(B.braaf, n);
+    else if (m === 'ondeugend') { const k = Math.round(n * .4); p = D.take(B.braaf, n - k).concat(D.take(B.ondeugend, k)); }
+    else { const k = Math.round(n * .3), j = Math.round(n * .3); p = D.take(B.braaf, n - k - j).concat(D.take(B.ondeugend, k), D.take(B.x, j)); }
     return D.shuffle(p);
   }
 
   function newRound(keepTurn) {
     const n = Math.min(12, Math.max(6, D.players.length + 3));
-    const p = pool();
+    const p = pool(n - 1);
     const cups = [];
     for (let i = 0; i < n - 1; i++) cups.push(p[i % p.length]);
     cups.splice(D.rnd(n), 0, ['pech', 'BOEM', '{A} pakt de bom en drinkt {n}. Ronde voorbij.', 'A', 4]);

@@ -1,4 +1,4 @@
-/* RAD VAN PECH: draai aan het rad, het rad bepaalt je lot */
+/* FIEN RAD: draai aan het rad, het rad bepaalt je lot */
 (function (D) {
   'use strict';
   const esc = D.esc, T = D.T;
@@ -9,9 +9,10 @@
   function segs() {
     const m = D.settings.mode, R = T.rad, sh = D.shuffle;
     let out;
-    if (m === 'braaf') out = sh(R.braaf).slice(0, 12);
-    else if (m === 'ondeugend') out = sh(R.braaf).slice(0, 7).concat(sh(R.ondeugend).slice(0, 5));
-    else out = sh(R.braaf).slice(0, 5).concat(sh(R.ondeugend).slice(0, 4), sh(R.x).slice(0, 3));
+    const tk = D.take;
+    if (m === 'braaf') out = tk(R.braaf, 12);
+    else if (m === 'ondeugend') out = tk(R.braaf, 7).concat(tk(R.ondeugend, 5));
+    else out = tk(R.braaf, 5).concat(tk(R.ondeugend, 4), tk(R.x, 3));
     return sh(out);
   }
   function newGame() { S = { segs: segs(), rot: 0, p: D.rnd(D.players.length), spinning: false, res: null, spins: 0, dbl: false }; }

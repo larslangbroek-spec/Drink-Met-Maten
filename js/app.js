@@ -106,16 +106,61 @@
     if (m === 'ondeugend') return [[src.braaf, 1], [src.ondeugend, 1.4]];
     return [[src.braaf, .7], [src.ondeugend, 1], [src.x, 1.6]];
   };
+  /* ---------- variatie: niet steeds hetzelfde ----------
+     1. Teksten die je al hebt gehad (ook in eerdere spellen of avonden) komen pas terug als de hele lijst op is.
+     2. Thema's zoals ex, telefoon of kleding komen niet vlak na elkaar. */
+  const THEMES = [
+    ['ex', /\bex(en)?\b|\bex-/i], ['app', /\bapp(je|jes|t|en)?\b|geappt|whatsapp|groepsapp|spraakbericht/i],
+    ['tel', /telefoon|galerij|insta|snapchat|tiktok|zoekgeschiedenis|story|selfie|foto/i],
+    ['kleding', /kledingstuk|shirt|broek|ondergoed|binnenstebuiten/i], ['shot', /shotje/i], ['sport', /push-ups|squats|plank/i],
+    ['dans', /lapdance|dans|catwalk/i], ['zing', /zing|karaoke|liedje/i], ['roast', /roast/i], ['kus', /zoen|kus/i],
+    ['date', /\bdate|tinder|versier|openingszin|flirt/i], ['geheim', /geheim|biecht|bodycount/i], ['imit', /imitatie|imiteer|doe .* na\b/i]
+  ];
+  const txtOf = t => Array.isArray(t) ? t.join(' ') : String(t);
+  const hash = t => { const s = txtOf(t); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+  let used;
+  try { used = new Set(JSON.parse(localStorage.getItem('dmm.used') || '[]')); } catch (e) { used = new Set(); }
+  const saveUsed = () => { try { localStorage.setItem('dmm.used', JSON.stringify([...used].slice(-3000))); } catch (e) { } };
+  const recent = [];
+  const themesOf = t => THEMES.filter(([, r]) => r.test(txtOf(t))).map(([k]) => k);
+  D.markUsed = function (t) {
+    used.delete(hash(t)); used.add(hash(t)); saveUsed();
+    recent.push(themesOf(t)); if (recent.length > 6) recent.shift();
+  };
+  /* geschud, nog niet gehad eerst; is alles al geweest, dan begint de lijst opnieuw */
+  D.freshOrder = function (list) {
+    const sh = D.shuffle(list);
+    const fresh = sh.filter(t => !used.has(hash(t)));
+    if (!fresh.length) { list.forEach(t => used.delete(hash(t))); saveUsed(); return sh; }
+    return fresh.concat(sh.filter(t => used.has(hash(t))));
+  };
+  /* kies op plek i, maar wissel met een latere tekst als het thema net al was */
+  function pickAt(arr, i) {
+    const block = new Set([].concat(...recent));
+    if (block.size) {
+      for (let j = i; j < Math.min(arr.length, i + 15); j++) {
+        if (!themesOf(arr[j]).some(k => block.has(k))) { const t = arr[i]; arr[i] = arr[j]; arr[j] = t; break; }
+      }
+    }
+    D.markUsed(arr[i]);
+    return arr[i];
+  }
+  D.take = function (list, n) {
+    const o = D.freshOrder(list), out = [];
+    for (let i = 0; i < Math.min(n, o.length); i++) out.push(pickAt(o, i));
+    return out;
+  };
   /* trek uit gewogen lijsten zonder herhaling */
   D.bag = function (src) {
-    const lists = D.modeLists(src).map(([l, w]) => ({ l: D.shuffle(l), w, i: 0 }));
+    const lists = D.modeLists(src).map(([l, w]) => ({ l: D.freshOrder(l), w, i: 0, src: l }));
     return function next() {
       const live = lists.filter(x => x.l.length);
       let tot = live.reduce((a, x) => a + x.w, 0), r = Math.random() * tot;
       let L = live[0];
       for (const x of live) { if (r < x.w) { L = x; break; } r -= x.w; }
-      if (L.i >= L.l.length) { L.l = D.shuffle(L.l); L.i = 0; }
-      return { text: L.l[L.i++], level: L === lists[2] ? 'x' : L === lists[1] ? 'ondeugend' : 'braaf' };
+      if (L.i >= L.l.length) { L.l = D.freshOrder(L.src); L.i = 0; }
+      const text = pickAt(L.l, L.i++);
+      return { text, level: L === lists[2] ? 'x' : L === lists[1] ? 'ondeugend' : 'braaf' };
     };
   };
 

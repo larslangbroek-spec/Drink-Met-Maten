@@ -220,7 +220,7 @@ window.DMM_TEXT = {
     ondeugend: [
       'een appje gestuurd met "verkeerde persoon" terwijl het expres was', 'gezoend in een taxi', 'iemand gezoend van wie ik de naam niet wist', 'gelogen over mijn relatiestatus', 'stiekem iemands Instagram geliket van jaren geleden', 'dronken eten besteld dat ik nooit heb opgegeten', 'een date gehad met iemand van een datingapp', 'mijn ex in de kroeg ontweken', 'een feestje gegeven terwijl mijn ouders weg waren', 'geflirt om gratis drankjes', 'in de verkeerde wc beland op stap', 'iemand afgezegd voor een betere afspraak',
       'iemand gezoend die ik net had ontmoet', 'iemand geghost', 'gedaan alsof ik iemand niet zag op straat',
-      'het profiel van een ex dagenlang gecheckt', 'dronken naar een ex geappt', 'op een datingapp gezeten in een relatie',
+      'het profiel van een ex dagenlang gecheckt', 'op een datingapp gezeten in een relatie',
       'iemand anders zijn date versierd', 'gelogen in een sollicitatiegesprek', 'een nacht in een vreemd huis wakker geworden',
       'iemand zijn telefoon stiekem gecheckt', 'in een taxi in slaap gevallen', 'gesnoept uit de minibar zonder te betalen',
       'gedaan alsof ik dronken was om iets te maken te mogen', 'iemand uit deze groep heimelijk leuk gevonden', 'een date laten betalen en nooit meer gereageerd',
@@ -260,7 +260,7 @@ window.DMM_TEXT = {
     ondeugend: [
       'een ex een appje sturen om 3 uur \'s nachts', 'betrapt worden met spieken', 'iemand versieren in de supermarkt', 'per ongeluk een tweede date met de verkeerde persoon plannen', 'de baas zoenen op de kerstborrel', 'een tattoo met een ex-naam hebben', 'liegen over de leeftijd op een datingapp', 'de groepsapp per ongeluk iets geheims sturen', 'meegaan naar een afterparty bij vreemden',
       'een ex terugnemen', 'iemand ghosten', 'een date hebben met twee mensen in één week',
-      'stiekem iemand uit deze groep leuk vinden', 'bij de eerste date al zoenen', 'dronken een ex appen vanavond',
+      'stiekem iemand uit deze groep leuk vinden', 'bij de eerste date al zoenen',
       'iemand versieren met een slechte openingszin', 'betrapt worden met de verkeerde persoon', 'liegen over waar hij gisteravond was',
       'een geheim doorvertellen', 'als eerste trouwen', 'de langste relatie krijgen', 'het snelst vreemdgaan',
       'zich verslapen voor een belangrijke afspraak', 'een rel schoppen in de kroeg', 'iemand anders zijn date stelen',
@@ -444,7 +444,6 @@ window.DMM_TEXT = {
     ],
     ondeugend: [
       ['shot', 'Shotje', '{A} neemt een shotje. Of 5 slokken.', '', 0],
-      ['opdracht', 'Opdracht', '{B} mag één appje sturen vanaf de telefoon van {A}. Of 5 slokken.', '', 0],
       ['opdracht', 'Opdracht', '{A} laat zijn laatste foto zien. Of 3 slokken.', '', 0],
       ['opdracht', 'Opdracht', '{A} roast {B} 10 seconden. Slap? {A} drinkt 3.', '', 0],
       ['straf', 'Atje', '{A} drinkt zijn glas leeg. Proost.', '', 0],
@@ -452,7 +451,6 @@ window.DMM_TEXT = {
     ],
     x: [
       ['opdracht', 'Opdracht', '{A} vertelt zijn wildste avond. Of 5 slokken.', '', 0],
-      ['opdracht', 'Opdracht', '{A} doet een kledingstuk uit. Of 4 slokken.', '', 0],
       ['opdracht', 'Opdracht', '{A} geeft {B} een compliment over zijn lichaam, met oogcontact. Lachen = 2 slokken.', '', 0]
     ]
   },
