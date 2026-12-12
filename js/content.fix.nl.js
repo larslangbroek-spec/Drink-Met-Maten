@@ -1,38 +1,22 @@
-/* Opschoning (12 dec): minder teksten over hetzelfde onderwerp (zoenen, exen, dates)
-   en geen opdrachten die een groep jongens van 18 nooit zou doen (slowdansen, massages, sexy poses).
+/* Opschoning (12 dec): geen opdrachten die een groep jongens van 18 nooit zou doen (slowdansen, massages, sexy poses)
+   en geen teksten die hetzelfde vragen in andere woorden. Ex- en zoenvragen zelf mogen blijven.
    DROP: stukjes tekst; elke tekst die zo'n stukje bevat, gaat eruit. Daarna komen er nieuwe teksten bij. */
 (function (T, X, C) {
   'use strict';
   const DROP = [
-    // nooit gedaan door 18-jarige jongens
+    // nooit gedaan door 18-jarige jongens (lichamelijk of zoetsappig tussen maten)
     'slowdance', 'slow dance', 'Slowdance', 'massage', 'Massage', 'hand in hand', 'verloofd', 'knipoogt hij naar',
     'fluister {B} iets lekkers', 'kijkt {B} 10 seconden zwoel', 'doet een sexy pose', 'sexy dansje voor de groep',
     'compliment over zijn lichaam', 'versierpoging aan {B}', 'flirt 15 seconden met {B}', 'liefdesverklaring',
     'lapdance', 'catwalk', 'ik hou van je, man', 'slow motion', 'op de meest sexy manier', 'meest sexy „hallo”',
     'draait een fles', 'sexy bijnaam', 'fluistert {B} een openingszin', 'om een kus op de wang', 'Laat {B} blozen',
-    'Krijg {B} zover dat hij knipoogt', 'versierlijn op jou uitprobeert', 'liefdesbrief', 'met een gedicht',
-    'sexy klinken met een fluisterstem', 'Kussengevecht', 'Knipoog', 'Liefdesbrief', 'het meest zijn type zou zijn',
-    'beschrijft zijn type zonder namen', 'appje aan je moeder hardop voor met een sexy stem',
-    // te veel over exen
-    'dronken een ex heeft geappt', 'het profiel van een ex dagenlang', 'mijn ex uitgenodigd', 'een ex een appje sturen om 3 uur',
-    'een ex terugnemen', 'de meeste exen heeft',
-    // te veel over zoenen
-    'vanavond nog iemand wil zoenen', 'beschrijf je laatste zoen', 'betrapt tijdens het zoenen', 'gezoend en de naam niet meer weet',
-    'kusje heeft gegeven voor een weddenschap', 'plekken waar je nooit zou moeten zoenen', 'gezoend in een taxi',
-    'iemand gezoend van wie ik de naam niet wist', 'iemand gezoend die ik net had ontmoet', 'met twee mensen op één avond gezoend',
-    'iemand gekust op een eerste date', 'gezoend met iemand van hetzelfde geslacht', 'gezoend met iemand van wie ik de naam niet wist',
-    'gezoend in een rij voor de wc', 'gezoend met iemand die langer was', 'gezoend op een dansvloer', 'meteen verteld aan de groepsapp',
-    'gezoend in een pretpark', 'bij de eerste date al zoenen', 'een vreemde zoenen om een weddenschap', 'een zoen weggeven',
-    'het eerst zoenen vanavond', 'de beste kusser zijn', 'het eerst gaat zoenen met de verkeerde', 'de beste zoener is', 'het eerst zoent vanavond',
-    'Dingen die je niet zegt tijdens het zoenen', 'wie hier de beste kusser lijkt', 'wie de beste kusser lijkt',
-    // te veel over dates
-    'ergens op hebt gewacht na een eerste date', 'een vriend zijn date versierd', 'excuus verzonnen om eerder weg te gaan van een date',
-    'op een eerste date blijven slapen', 'een date gehad met twee mensen in één weekend', 'op een date de rekening laten liggen',
-    'geflirt met een barman voor gratis drank', 'een vriend zijn date stelen', 'op een eerste date te veel praten',
-    'Woorden die je niet wil horen na een date', 'het eerst een date heeft met iemand van deze groep', 'de geheimzinnigste dates',
-    'beschrijft zijn perfecte blind date',
-    // bijna hetzelfde als een andere tekst
-    'doe de dans die je doet als niemand kijkt', 'Dingen die je niet wil horen op een date', 'iemand versieren met een dansje', 'Dansmoves om te versieren'
+    'Krijg {B} zover dat hij knipoogt', 'versierlijn op jou uitprobeert', 'sexy klinken met een fluisterstem',
+    'het meest zijn type zou zijn', 'iemand versieren met een dansje', 'Dansmoves om te versieren',
+    // ex- en zoenvragen mogen, maar niet twee keer hetzelfde in andere woorden
+    'gezoend met iemand van wie ik de naam niet wist', 'iemand gezoend die ik net had ontmoet', 'met twee mensen op één avond gezoend',
+    'op een eerste date blijven slapen', 'een vriend zijn date versierd', 'geflirt met een barman voor gratis drank',
+    'op een date de rekening laten liggen', 'een vriend zijn date stelen', 'de beste zoener is', 'het eerst zoent vanavond',
+    'Woorden die je niet wil horen na een date', 'doe de dans die je doet als niemand kijkt'
   ];
   const textOf = t => Array.isArray(t) ? t.join(' ') : String(t);
   const clean = list => list.filter(t => !DROP.some(d => textOf(t).includes(d)));
