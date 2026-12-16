@@ -2,7 +2,7 @@
 
 Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (Braaf, Ondeugend, 18+) en spelen.
 
-**Spellen:** Maten Mix, Chaoskaarten, Verrader, Geheime Missies, De Bom, Paardenrace, Rad van Pech, Bekerroulette, Vingerkiezer.
+**Spellen:** Maten Mix, Chaoskaarten, Verrader, Geheime Missies, De Bom, Paardenrace, Fien Rad, Bekerroulette, Vingerkiezer, Wie van ons.
 
 ## Zo werkt de code
 - Geen bouwstap nodig: open `index.html` via een webserver of GitHub Pages.
@@ -10,5 +10,7 @@ Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (
 - `js/core.js`: opslag, spelers, geluid, schermen, slokkenteller.
 - `js/games/*.js`: elk spel houdt zijn toestand in één object `S` en verandert dat alleen via acties, zodat het later over meerdere telefoons gedeeld kan worden.
 - `sw.js`: offline spelen. Verhoog `VERSION` bij elke wijziging.
+- `js/launch.js`: 18+-scherm, "nieuwe avond?"-vraag, uitslag met prijzen en deelbaar plaatje.
+- Bezoekers: GoatCounter (zonder cookies) op drinkmetmaten.goatcounter.com.
 
 Drink met verstand. Alleen voor 18+.

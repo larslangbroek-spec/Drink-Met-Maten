@@ -14,7 +14,7 @@
       return '<main>' +
         '<div class="hero"><h1 class="logo">Drink<em>met maten</em></h1>' + D.art('viltje') + '</div>' +
         '<div class="sec"><span>Maten (' + D.players.length + ')</span>' +
-        (D.players.length > 1 ? '<button data-a="shuffle">Husselen</button>' : '') + '</div>' +
+        (D.players.length ? '<span class="secb">' + (D.players.length > 1 ? '<button data-a="shuffle">Husselen</button>' : '') + '<button data-a="clear">Wissen</button></span>' : '') + '</div>' +
         '<div class="chips">' + D.players.map((p, i) => '<span class="chip">' + esc(p) +
           '<button data-a="del" data-v="' + i + '" aria-label="' + esc(p) + ' weghalen">×</button></span>').join('') + '</div>' +
         '<form class="addrow" id="addf" autocomplete="off"><input id="pname" maxlength="18" placeholder="' + (D.players.length ? 'Nog een maat' : 'Naam van een maat') +
@@ -22,7 +22,9 @@
         '<div class="sec"><span>Modus</span></div>' + modeSeg() +
         '<button class="xtreme" data-a="extreme" aria-pressed="' + !!D.settings.extreme + '"><span class="xi">x' + D.XF + '</span><span><b>Extreme modus</b><small>' +
         (D.settings.extreme ? 'Aan: alle slokken keer ' + D.XF : 'Uit: tik voor dubbele slokken bij alles') + '</small></span><i class="tog" aria-hidden="true"></i></button>' +
-        '<div class="sec"><span>Kies een spel</span><button data-a="settings">Instellingen</button></div>' +
+        (D.totalSips() ? '<button class="btn alt sm" data-a="results">Uitslag van vanavond (' + D.slokVast(D.totalSips()) + ')</button>' : '') +
+        '<button class="btn quick" data-a="quick">Gewoon beginnen<small>Start meteen met Maten Mix</small></button>' +
+        '<div class="sec"><span>Of kies een spel</span><button data-a="settings">Instellingen</button></div>' +
         '<div class="games">' + D.games.map(g => '<button class="game" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
           '<div><i>' + g.tag + '</i><b>' + g.name + '</b><span>' + g.desc + '</span></div></button>').join('') + '</div>' +
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
@@ -44,6 +46,12 @@
     },
     a: {
       del(v) { D.players.splice(+v, 1); D.saveAll(); D.sfx.tap(); D.redraw(); },
+      async clear() {
+        if (!await D.confirm('Iedereen wissen?', 'Alle namen en de slokkenteller gaan weg. Handig voor een nieuwe groep.', 'Wissen', 'Laat staan')) return;
+        D.players = []; D.sips = {}; D.saveAll(); D.redraw();
+      },
+      results() { D.sfx.tap(); D.openResults(); },
+      quick() { this.play('mix'); },
       shuffle() { D.players = D.shuffle(D.players); D.saveAll(); D.sfx.flip(); D.redraw(); },
       async mode(v) {
         if (v === 'x' && D.settings.mode !== 'x') {
@@ -92,10 +100,11 @@
     D.show({
       game: true,
       html() {
-        return D.bar(title) + '<main>' + body + '<div class="sec"><span>Uitslag van de avond</span></div>' + D.awardsHtml() + '</main>' +
+        return D.bar(title) + '<main>' + body + '<div class="sec"><span>Uitslag van de avond</span></div>' + D.awardsHtml() +
+          (D.totalSips() ? '<button class="btn gold sm" data-a="share">Deel de uitslag</button>' : '') + '</main>' +
           '<div class="foot"><button class="btn ghost" data-a="home">Ander spel</button><button class="btn" data-a="again">Nog een keer</button></div>';
       },
-      a: { again }
+      a: { again, share() { D.shareResults(); } }
     });
   };
 
@@ -164,5 +173,5 @@
     };
   };
 
-  document.addEventListener('DOMContentLoaded', () => D.show(D.homeScreen));
+  document.addEventListener('DOMContentLoaded', () => D.boot ? D.boot() : D.show(D.homeScreen));
 })(window.DMM);

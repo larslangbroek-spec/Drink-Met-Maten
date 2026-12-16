@@ -376,3 +376,21 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 .law{margin:16px 0 0;border:2px solid var(--gold);border-radius:12px;padding:9px 13px;font-size:16px;line-height:1.35;color:var(--ivory);background:rgba(0,0,0,.22)}
 .law .tl{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.twist{animation:none}}
+
+/* lancering: 18+-scherm, snelstart, uitslag */
+.gate{align-items:center;text-align:center;justify-content:center;gap:12px;padding-top:30px}
+.gate>svg{width:120px;height:120px}
+.gate h2{font:30px/1.1 var(--slab);margin-top:8px}
+.gate p{margin:0;color:var(--muted)}
+.gate ul{list-style:none;padding:12px 16px;margin:6px 0 0;background:rgba(0,0,0,.25);border-radius:14px;font-size:16px;text-align:left}
+.gate li{padding:3px 0 3px 22px;position:relative}
+.gate li::before{content:"";position:absolute;left:4px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.secb{display:flex;gap:14px}
+.btn.quick{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font:22px var(--slab);margin-top:4px}
+.btn.quick small{font:700 13px var(--body);opacity:.85;margin-top:3px}
+.awards{display:grid;gap:8px}
+.countdown{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,15,10,.82);pointer-events:none}
+.countdown b{font:min(48vw,260px)/1 var(--slab);color:var(--yellow);text-shadow:10px 10px 0 var(--pink);animation:pop .35s}
+.countdown b.go{font-size:min(26vw,150px);color:var(--ivory2);text-shadow:8px 8px 0 var(--red)}
+.stemnames .chip{background:var(--ivory2);color:var(--felt);font-weight:700;min-height:48px;font-size:18px}
+.chip[aria-pressed="true"]{background:var(--gold)!important;color:var(--ink)!important}
