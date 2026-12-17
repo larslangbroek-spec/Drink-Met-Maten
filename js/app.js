@@ -12,7 +12,8 @@
   D.homeScreen = {
     html() {
       return '<main>' +
-        '<div class="hero"><h1 class="logo">Drink<em>met maten</em></h1>' + D.art('viltje') + '</div>' +
+        '<div class="hero"><div><h1 class="logo">Drink<em>met maten</em></h1>' +
+          '<button class="sharebtn" data-a="sharesite">' + D.icon('share') + 'Stuur naar je maten</button></div>' + D.art('viltje') + '</div>' +
         '<div class="sec"><span>Maten (' + D.players.length + ')</span>' +
         (D.players.length ? '<span class="secb">' + (D.players.length > 1 ? '<button data-a="shuffle">Husselen</button>' : '') + '<button data-a="clear">Wissen</button></span>' : '') + '</div>' +
         '<div class="chips">' + D.players.map((p, i) => '<span class="chip">' + esc(p) +
@@ -50,6 +51,14 @@
       },
       results() { D.sfx.tap(); D.openResults(); },
       quick() { this.play('mix'); },
+      async sharesite() {
+        D.sfx.tap();
+        const url = 'https://' + D.siteUrl() + '/', text = 'Drankspellen op één telefoon. Gratis, geen reclame:';
+        try { if (navigator.share) { await navigator.share({ title: 'Drink Met Maten', text, url }); return; } }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+        try { await navigator.clipboard.writeText(text + ' ' + url); D.toast('Link gekopieerd. Plak hem in de groepsapp'); }
+        catch (e) { location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); }
+      },
       shuffle() { D.players = D.shuffle(D.players); D.saveAll(); D.sfx.flip(); D.redraw(); },
       async mode(v) {
         if (v === 'x' && D.settings.mode !== 'x') {
