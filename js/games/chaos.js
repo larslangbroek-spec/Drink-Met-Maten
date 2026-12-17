@@ -308,7 +308,7 @@
   };
 
   D.games.push({
-    id: 'chaos', name: 'Chaoskaarten', art: 'chaos', min: 2, tag: 'nieuw',
+    id: 'chaos', name: 'Chaoskaarten', art: 'chaos', min: 2, tag: 'rare regels',
     desc: 'Om de beurt een kaart met een rare regel. Kaarten blijven liggen, schuiven door en vormen combo\'s.',
     start() { newGame(); D.startGame(screen); }
   });

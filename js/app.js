@@ -19,14 +19,12 @@
           '<button data-a="del" data-v="' + i + '" aria-label="' + esc(p) + ' weghalen">×</button></span>').join('') + '</div>' +
         '<form class="addrow" id="addf" autocomplete="off"><input id="pname" maxlength="18" placeholder="' + (D.players.length ? 'Nog een maat' : 'Naam van een maat') +
         '" enterkeyhint="done" aria-label="Naam van een speler"><button class="btn sm" type="submit">Erbij</button></form>' +
-        '<div class="sec"><span>Modus</span></div>' + modeSeg() +
-        '<button class="xtreme" data-a="extreme" aria-pressed="' + !!D.settings.extreme + '"><span class="xi">x' + D.XF + '</span><span><b>Extreme modus</b><small>' +
-        (D.settings.extreme ? 'Aan: alle slokken keer ' + D.XF : 'Uit: tik voor dubbele slokken bij alles') + '</small></span><i class="tog" aria-hidden="true"></i></button>' +
-        (D.totalSips() ? '<button class="btn alt sm" data-a="results">Uitslag van vanavond (' + D.slokVast(D.totalSips()) + ')</button>' : '') +
+        '<div class="sec"><span>Modus</span><button data-a="extreme" class="xsw" aria-pressed="' + !!D.settings.extreme + '">Extreme x' + D.XF + ' <i class="tog" aria-hidden="true"></i></button></div>' + modeSeg() +
         '<button class="btn quick" data-a="quick">Gewoon beginnen<small>Start meteen met Maten Mix</small></button>' +
-        '<div class="sec"><span>Of kies een spel</span><button data-a="settings">Instellingen</button></div>' +
-        '<div class="games">' + D.games.map(g => '<button class="game" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
-          '<div><i>' + g.tag + '</i><b>' + g.name + '</b><span>' + g.desc + '</span></div></button>').join('') + '</div>' +
+        '<div class="sec"><span>Of kies een spel</span><span class="secb">' +
+        (D.totalSips() ? '<button data-a="results">Uitslag</button>' : '') + '<button data-a="settings">Instellingen</button></span></div>' +
+        '<div class="tiles">' + D.games.map(g => '<button class="tile" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
+          '<b>' + g.name + '</b><i>' + g.tag + '</i></button>').join('') + '</div>' +
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
         '</main>';
     },

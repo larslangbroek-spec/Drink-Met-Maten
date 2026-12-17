@@ -53,7 +53,7 @@
   };
 
   D.games.push({
-    id: 'stem', name: 'Wie van ons', art: 'bliksem', min: 3, tag: 'nieuw · 3+ maten',
+    id: 'stem', name: 'Wie van ons', art: 'bliksem', min: 3, tag: 'nieuw · wijzen',
     desc: 'Eén vraag, aftellen, iedereen wijst tegelijk. Meeste vingers drinkt.',
     start() { S = { bag: D.bag(T.meest), n: 0, phase: 'vraag' }; next(); D.startGame(screen); }
   });

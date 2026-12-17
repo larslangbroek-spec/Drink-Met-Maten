@@ -23,7 +23,7 @@
   };
 
   D.games.push({
-    id: 'vingers', name: 'Vingerkiezer', art: 'hand', min: 0, tag: 'iedereen tegelijk',
+    id: 'vingers', name: 'Vingerkiezer', art: 'hand', min: 0, tag: 'wie drinkt?',
     desc: 'Iedereen een vinger op het scherm. De app kiest wie er moet drinken.',
     start() { S = { n: D.store.get('vingerStraf', 2), rounds: 0 }; D.startGame(screen); }
   });

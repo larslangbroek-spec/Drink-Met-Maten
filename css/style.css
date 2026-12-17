@@ -394,3 +394,16 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
 .countdown b.go{font-size:min(26vw,150px);color:var(--ivory2);text-shadow:8px 8px 0 var(--red)}
 .stemnames .chip{background:var(--ivory2);color:var(--felt);font-weight:700;min-height:48px;font-size:18px}
 .chip[aria-pressed="true"]{background:var(--gold)!important;color:var(--ink)!important}
+
+/* rustiger beginscherm: compacte tegels, extreme als schakelaar */
+.xsw{display:inline-flex;align-items:center;gap:8px;color:var(--muted)!important}
+.xsw .tog{width:40px;height:24px;pointer-events:none}
+.xsw .tog::after{top:3px;left:3px;width:18px;height:18px}
+.xsw[aria-pressed=true]{color:var(--yellow)!important}
+.xsw[aria-pressed=true] .tog{background:var(--red)}.xsw[aria-pressed=true] .tog::after{left:19px;background:var(--yellow)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:14px;background:rgba(0,0,0,.24);text-align:left;transition:transform .08s}
+.tile:active{transform:scale(.97)}
+.tile svg{width:40px;height:40px}
+.tile b{font:19px/1.05 var(--slab);font-weight:400;color:var(--ivory2)}
+.tile i{font-style:normal;font-size:13px;font-weight:700;color:var(--gold);line-height:1}
