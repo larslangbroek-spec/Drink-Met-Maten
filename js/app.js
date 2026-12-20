@@ -9,6 +9,28 @@
       T.modes[m].name + '<small>' + T.modes[m].sub + '</small></button>').join('') + '</div>';
   }
 
+  /* spellen per categorie; een spel dat hier niet staat komt onder 'Overig' */
+  const CATS = [
+    { name: 'Kaarten en opdrachten', sub: 'Trek een kaart en doe wat er staat', ids: ['mix', 'chaos', 'stem', 'bom'] },
+    { name: 'Bluffen en tactiek', sub: 'Liegen, verraden en slim spelen', ids: ['verrader', 'missies', 'deel', 'val'] },
+    { name: 'Gokken en inzetten', sub: 'Zet slokken in en hoop op geluk', ids: ['paarden', 'schat', 'beurs'] },
+    { name: 'Snel: wie drinkt?', sub: 'Eén tik en het lot beslist', ids: ['vingers', 'rad', 'beker'] }
+  ];
+  function tile(g) {
+    const few = D.players.length > 0 && D.players.length < g.min;
+    return '<button class="tile' + (few ? ' few' : '') + '" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
+      '<b>' + g.name + '</b><i>' + (few ? 'vanaf ' + g.min + (g.min === 1 ? ' maat' : ' maten') : g.tag) + '</i></button>';
+  }
+  function cats() {
+    const seen = new Set(), groups = CATS.map(c => ({ ...c, games: c.ids.map(id => D.games.find(g => g.id === id)).filter(Boolean) }));
+    groups.forEach(c => c.games.forEach(g => seen.add(g.id)));
+    const rest = D.games.filter(g => !seen.has(g.id));
+    if (rest.length) groups.push({ name: 'Overig', sub: '', games: rest });
+    return groups.filter(c => c.games.length).map(c =>
+      '<section class="cat"><h3>' + c.name + '</h3>' + (c.sub ? '<p>' + c.sub + '</p>' : '') +
+      '<div class="tiles">' + c.games.map(tile).join('') + '</div></section>').join('');
+  }
+
   D.homeScreen = {
     html() {
       return '<main>' +
@@ -24,8 +46,7 @@
         '<button class="btn quick" data-a="quick">Gewoon beginnen<small>Start meteen met Maten Mix</small></button>' +
         '<div class="sec"><span>Of kies een spel</span><span class="secb">' +
         (D.totalSips() ? '<button data-a="results">Uitslag</button>' : '') + '<button data-a="settings">Instellingen</button></span></div>' +
-        '<div class="tiles">' + D.games.map(g => '<button class="tile" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
-          '<b>' + g.name + '</b><i>' + g.tag + '</i></button>').join('') + '</div>' +
+        cats() +
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
         '</main>';
     },
