@@ -45,7 +45,7 @@
         '<div class="sec"><span>Modus</span><button data-a="extreme" class="xsw" aria-pressed="' + !!D.settings.extreme + '">Extreme x' + D.XF + ' <i class="tog" aria-hidden="true"></i></button></div>' + modeSeg() +
         '<button class="btn quick" data-a="quick">Gewoon beginnen<small>Start meteen met Maten Mix</small></button>' +
         '<div class="sec"><span>Of kies een spel</span><span class="secb">' +
-        (D.totalSips() ? '<button data-a="results">Uitslag</button>' : '') + '<button data-a="settings">Instellingen</button></span></div>' +
+        '<button data-a="random">Verras ons</button>' + (D.totalSips() ? '<button data-a="results">Uitslag</button>' : '') + '<button data-a="settings">Instellingen</button></span></div>' +
         cats() +
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
         '</main>';
@@ -72,6 +72,15 @@
       },
       results() { D.sfx.tap(); D.openResults(); },
       quick() { this.play('mix'); },
+      /* willekeurig spel dat past bij het aantal maten, niet hetzelfde als vorige keer */
+      random() {
+        const last = D.store.get('lastRandom', ''), ok = D.games.filter(g => g.min >= 2 && D.players.length >= g.min && g.id !== last);
+        if (!ok.length) return this.play('mix');
+        const g = ok[D.rnd(ok.length)];
+        D.store.set('lastRandom', g.id);
+        D.toast('Jullie spelen: ' + g.name);
+        this.play(g.id);
+      },
       async sharesite() {
         D.sfx.tap();
         const url = 'https://' + D.siteUrl() + '/', text = 'Drankspellen op één telefoon. Gratis, geen reclame:';
