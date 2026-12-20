@@ -2,7 +2,7 @@
 
 Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (Braaf, Ondeugend, 18+) en spelen.
 
-**Spellen:** Maten Mix, Chaoskaarten, Verrader, Geheime Missies, De Bom, Paardenrace, Fien Rad, Bekerroulette, Vingerkiezer, Wie van ons.
+**Spellen:** Maten Mix, Chaoskaarten, Verrader, Geheime Missies, De Bom, Paardenrace, Fien Rad, Bekerroulette, Vingerkiezer, Wie van ons, Schatten, Delen of Stelen, Valstrik, Slokkenbeurs.
 
 ## Zo werkt de code
 - Geen bouwstap nodig: open `index.html` via een webserver of GitHub Pages.

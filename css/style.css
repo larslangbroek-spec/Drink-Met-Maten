@@ -411,3 +411,68 @@ main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 16px}
   background:var(--yellow);color:var(--ink);font:700 15px var(--body);box-shadow:3px 3px 0 var(--pink);transition:transform .08s}
 .sharebtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
 .sharebtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+
+/* schatten: keuzelijst met knoppen */
+.pickl>button{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:12px;padding:12px;text-align:left;min-height:52px}
+.pickl>button b{flex:1;overflow-wrap:anywhere}
+.pickl>button span{font:18px var(--slab);color:var(--gold)}
+.pickl>button.cur{outline:3px solid var(--gold);background:rgba(232,176,75,.18)}
+.secret form{margin-top:4px}
+.secret input{text-align:center;font:24px var(--slab)!important}
+
+/* delen of stelen */
+.pot{width:150px;height:150px;margin:0 auto;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:6px 6px 0 var(--red);border:4px dashed rgba(0,0,0,.25)}
+.pot small{font:700 13px var(--body)}
+.pot b{font:56px/1 var(--slab)}
+.pot span{font:700 14px var(--body)}
+.list .rep{font:600 14px var(--body)!important;color:var(--muted)!important}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.dos button{min-height:180px;border-radius:20px;font:clamp(24px,7vw,32px) var(--block);color:#fff;transition:transform .08s}
+.dos button:active{transform:scale(.96)}
+.dos-d{background:var(--felt2);box-shadow:0 6px 0 var(--felt3);border:3px solid var(--gold)!important}
+.dos-s{background:var(--red);box-shadow:0 6px 0 var(--red-d)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo>div{border-radius:16px;padding:16px 8px;text-align:center}
+.duo small{display:block;font:700 15px var(--body);overflow-wrap:anywhere}
+.duo b{font:clamp(22px,7vw,30px) var(--block)}
+.duo .d{background:var(--felt2);border:3px solid var(--gold)}
+.duo .s{background:var(--red)}
+
+/* valstrik */
+.vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(100%,380px);margin:0 auto;padding:8px;border-radius:16px;background:rgba(0,0,0,.25)}
+.vc{aspect-ratio:1;border-radius:10px;background:rgba(243,234,211,.1);display:grid;place-items:center;padding:2px;overflow:hidden;transition:transform .1s,background .2s}
+.vc svg{width:80%;height:80%}
+.vc small{font:700 10px/1.1 var(--body);overflow-wrap:anywhere;text-align:center}
+.vgrid.place .vc:active{transform:scale(.92)}
+.vc.mine{background:var(--ivory2)}
+.vc.ok{background:var(--ivory2);box-shadow:0 0 0 3px var(--gold);animation:okp 1.2s ease-in-out infinite}
+.vc.ok:active{transform:scale(.92)}
+@keyframes okp{50%{box-shadow:0 0 0 5px var(--gold)}}
+.vc.path{background:var(--gold)}
+.vc.walked{background:rgba(0,0,0,.45);background-image:radial-gradient(circle at 40% 60%,rgba(243,234,211,.25) 0 3px,transparent 3.5px),radial-gradient(circle at 62% 35%,rgba(243,234,211,.25) 0 3px,transparent 3.5px)}
+.vc.sprung{background:var(--red);color:#fff;animation:shake .4s}
+.vc.trap{background:#1a1a1a;color:var(--yellow);outline:2px solid var(--red)}
+@media(prefers-reduced-motion:reduce){.vc.ok{animation:none}}
+
+/* slokkenbeurs */
+.wallet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet span{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--muted)}
+.wallet b{display:block;font:26px/1.1 var(--slab);color:var(--gold)}
+.stocks{display:grid;gap:6px}
+.stock{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 8px 8px 12px}
+.stock .sn{flex:1;line-height:1.1}
+.stock .sn b{display:block;overflow-wrap:anywhere}
+.stock .sn small{font-size:12px;color:var(--gold);font-weight:700}
+.spark{width:54px;height:22px;flex:none}
+.stock .sp{width:44px;text-align:right;line-height:1}
+.stock .sp b{font:22px var(--slab)}
+.stock i,.coaster .n i{display:block;font-style:normal;font-size:11px;font-weight:700}
+.coaster .n i{display:inline}
+i.up{color:#7ee08f}i.dn{color:#ff6b4a}
+.coaster i.up{color:#1d6b2e}.coaster i.dn{color:#a3001b}
+.sb{min-height:40px;padding:0 10px;border-radius:10px;font:700 14px var(--body);flex:none}
+.sb.buy{background:var(--gold);color:var(--ink)}
+.sb.sell{background:rgba(243,234,211,.15)}
+.sb[disabled]{opacity:.3;pointer-events:none}
+.secret input::placeholder{color:#9a9a9a;font-family:var(--body);font-size:18px}
