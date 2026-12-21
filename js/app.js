@@ -21,15 +21,71 @@
     return '<button class="tile' + (few ? ' few' : '') + '" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
       '<b>' + g.name + '</b><i>' + (few ? 'vanaf ' + g.min + (g.min === 1 ? ' maat' : ' maten') : g.tag) + '</i></button>';
   }
-  function cats() {
-    const seen = new Set(), groups = CATS.map(c => ({ ...c, games: c.ids.map(id => D.games.find(g => g.id === id)).filter(Boolean) }));
-    groups.forEach(c => c.games.forEach(g => seen.add(g.id)));
+  function groups() {
+    const seen = new Set(), gs = CATS.map((c, i) => ({ ...c, i, games: c.ids.map(id => D.games.find(g => g.id === id)).filter(Boolean) }));
+    gs.forEach(c => c.games.forEach(g => seen.add(g.id)));
     const rest = D.games.filter(g => !seen.has(g.id));
-    if (rest.length) groups.push({ name: 'Overig', sub: '', games: rest });
-    return groups.filter(c => c.games.length).map(c =>
-      '<section class="cat"><h3>' + c.name + '</h3>' + (c.sub ? '<p>' + c.sub + '</p>' : '') +
-      '<div class="tiles">' + c.games.map(tile).join('') + '</div></section>').join('');
+    if (rest.length) gs.push({ name: 'Overig', sub: 'Nog meer spellen', i: gs.length, games: rest });
+    return gs.filter(c => c.games.length);
   }
+  /* beginscherm: één tegel per categorie, tik = scherm met die spellen */
+  function cats() {
+    return '<div class="cats">' + groups().map(c =>
+      '<button class="cattile c' + (c.i % 5) + '" data-a="cat" data-v="' + c.i + '">' +
+      '<span class="catart">' + c.games.slice(0, 3).map(g => D.art(g.art)).join('') + '</span>' +
+      '<span class="cattx"><b>' + c.name + '</b><small>' + c.sub + '</small></span>' +
+      '<span class="catn">' + c.games.length + '<small>' + (c.games.length === 1 ? 'spel' : 'spellen') + '</small></span></button>').join('') + '</div>';
+  }
+  function catScreen(i) {
+    return {
+      sub: true,
+      html() {
+        const c = groups().find(x => x.i === i);
+        if (!c) return '<main></main>';
+        return '<div class="bar"><button class="ib" data-a="back" aria-label="Terug">' + D.icon('back') + '</button><h1>' + c.name + '</h1></div>' +
+          '<main><p class="catsub">' + c.sub + (D.players.length < 2 ? ' · nog ' + (D.players.length ? 'maar 1 maat' : 'geen maten') : ' · ' + D.players.length + ' maten') + '</p>' +
+          '<div class="tiles">' + c.games.map(tile).join('') + '</div></main>' +
+          '<div class="foot"><button class="btn ghost" data-a="back">Terug naar begin</button></div>';
+      },
+      a: {
+        back() { D.sfx.tap(); D.home(); },
+        play(id) {
+          const g = D.games.find(x => x.id === id);
+          if (!g) return;
+          if (D.players.length < g.min) {
+            D.toast('Voeg eerst minstens ' + g.min + ' maten toe');
+            D.vibe(60);
+            D.home();
+            setTimeout(() => { const inp = document.getElementById('pname'); if (inp) { inp.focus(); inp.parentElement.classList.add('shake'); } }, 50);
+            return;
+          }
+          D.sfx.tap();
+          g.start();
+        }
+      }
+    };
+  }
+
+  /* melding: zet de site op je beginscherm (alleen op telefoon, niet als hij al als app draait) */
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (D.current() === D.homeScreen) D.redraw(); });
+  window.addEventListener('appinstalled', () => { D.store.set('installHide', 1); if (D.current() === D.homeScreen) D.redraw(); });
+  const ua = navigator.userAgent || '';
+  const isIos = () => /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = () => /Android/.test(ua);
+  const isApp = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  D.installHtml = function () {
+    if (isApp() || D.store.get('installHide', 0) || !(isIos() || isAndroid() || installEvt)) return '';
+    return '<div class="install"><button class="ix" data-a="installhide" aria-label="Melding sluiten">' + D.icon('x') + '</button>' +
+      '<b>Zet Drink Met Maten op je beginscherm</b><p>Dan opent hij als app, ook zonder internet.</p>' +
+      (installEvt ? '<button class="btn sm gold" data-a="install">App installeren</button>' : '<button class="btn sm gold" data-a="installhow">Laat zien hoe</button>') + '</div>';
+  };
+  D.installSteps = function () {
+    const ios = '<h3>iPhone</h3><ol><li>Open deze site in <b>Safari</b></li><li>Tik op de deelknop ' + D.icon('ios') + ' (vierkantje met pijl)</li><li>Kies <b>Zet op beginscherm</b></li><li>Tik op <b>Voeg toe</b></li></ol>';
+    const and = '<h3>Android</h3><ol><li>Open deze site in <b>Chrome</b></li><li>Tik op het menu <b>⋮</b> rechtsboven</li><li>Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b></li><li>Tik op <b>Installeren</b></li></ol>';
+    D.sheet('<h2>Op je beginscherm</h2><div class="steps">' + (isIos() ? ios : isAndroid() ? and : ios + and) + '</div>' +
+      '<button class="btn sm" data-s="close" style="width:100%">Klaar</button>');
+  };
 
   D.homeScreen = {
     html() {
@@ -46,7 +102,7 @@
         '<button class="btn quick" data-a="quick">Gewoon beginnen<small>Start meteen met Maten Mix</small></button>' +
         '<div class="sec"><span>Of kies een spel</span><span class="secb">' +
         '<button data-a="random">Verras ons</button>' + (D.totalSips() ? '<button data-a="results">Uitslag</button>' : '') + '<button data-a="settings">Instellingen</button></span></div>' +
-        cats() +
+        cats() + D.installHtml() +
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
         '</main>';
     },
@@ -71,6 +127,15 @@
         D.players = []; D.sips = {}; D.saveAll(); D.redraw();
       },
       results() { D.sfx.tap(); D.openResults(); },
+      cat(v) { D.sfx.tap(); D.openSub(catScreen(+v)); },
+      installhide() { D.store.set('installHide', 1); D.sfx.tap(); D.redraw(); },
+      installhow() { D.sfx.tap(); D.installSteps(); },
+      async install() {
+        if (!installEvt) return D.installSteps();
+        installEvt.prompt();
+        try { const r = await installEvt.userChoice; if (r && r.outcome === 'accepted') D.store.set('installHide', 1); } catch (e) { }
+        installEvt = null; D.redraw();
+      },
       quick() { this.play('mix'); },
       /* willekeurig spel dat past bij het aantal maten, niet hetzelfde als vorige keer */
       random() {
@@ -122,11 +187,12 @@
           '<div class="set"><span>Geluid</span><button class="tog" data-s="sound" aria-pressed="' + D.settings.sound + '" aria-label="Geluid"></button></div>' +
           '<div class="set"><span>Trillen</span><button class="tog" data-s="vibe" aria-pressed="' + D.settings.vibe + '" aria-label="Trillen"></button></div>' +
           '<div class="set"><span>Slokkenteller</span><button class="btn ghost sm" data-s="sips" style="width:auto">Bekijk</button></div>' +
-          '<p style="margin-top:14px">Tip: zet deze site op je beginscherm. Dan opent hij als app, ook zonder internet.</p>' +
+          (isApp() ? '' : '<div class="set"><span>Op je beginscherm</span><button class="btn ghost sm" data-s="inst" style="width:auto">Hoe?</button></div>') +
           '<button class="btn sm" data-s="close" style="width:100%">Klaar</button>';
         D.sheet(draw(), (v, b, close, el) => {
           if (v === 'sound' || v === 'vibe') { D.settings[v] = !D.settings[v]; D.saveAll(); D.sfx.tap(); if (v === 'vibe') D.vibe(40); el.firstChild.innerHTML = draw(); }
           if (v === 'sips') { close(); D.openSips(); }
+          if (v === 'inst') { close(); setTimeout(D.installSteps, 220); }
         });
       }
     }

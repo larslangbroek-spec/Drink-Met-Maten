@@ -6,7 +6,7 @@
 
   function overlay(cls, html) {
     const o = document.createElement('div');
-    o.className = cls; o.innerHTML = D.xt(html);
+    o.className = cls; o.dataset.ov = 1; o.innerHTML = D.xt(html);
     document.body.appendChild(o);
     return o;
   }

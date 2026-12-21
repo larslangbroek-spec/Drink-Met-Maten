@@ -480,3 +480,31 @@ i.up{color:#7ee08f}i.dn{color:#ff6b4a}
 .sb.sell{background:rgba(243,234,211,.15)}
 .sb[disabled]{opacity:.3;pointer-events:none}
 .secret input::placeholder{color:#9a9a9a;font-family:var(--body);font-size:18px}
+
+/* beginscherm: categorie-tegels */
+.cats{display:grid;gap:10px}
+.cattile{display:flex;align-items:center;gap:12px;min-height:92px;padding:12px 14px 12px 10px;border-radius:16px;background:rgba(0,0,0,.26);
+  border-left:6px solid var(--red);text-align:left;transition:transform .08s}
+.cattile:active{transform:scale(.98)}
+.cattile.c1{border-color:var(--gold)}.cattile.c2{border-color:var(--pink)}.cattile.c3{border-color:var(--yellow)}.cattile.c4{border-color:var(--ivory2)}
+.catart{position:relative;width:62px;height:60px;flex:none}
+.catart svg{position:absolute;width:40px;height:40px}
+.catart svg:nth-child(1){left:0;top:0;transform:rotate(-8deg)}
+.catart svg:nth-child(2){left:22px;top:4px;transform:rotate(7deg)}
+.catart svg:nth-child(3){left:9px;top:22px}
+.cattx{flex:1;display:flex;flex-direction:column;gap:3px}
+.cattx b{font:21px/1.05 var(--slab);font-weight:400;color:var(--ivory2)}
+.cattx small{font-size:14px;color:var(--muted);line-height:1.25}
+.catn{flex:none;text-align:center;font:26px/1 var(--slab);color:var(--gold)}
+.catn small{display:block;font:700 11px var(--body);color:var(--muted);margin-top:2px}
+.catsub{margin:0;color:var(--muted);font-size:15px}
+/* melding: op beginscherm zetten */
+.install{position:relative;background:var(--yellow);color:var(--ink);border-radius:16px;padding:14px 46px 14px 16px;box-shadow:4px 4px 0 var(--pink);display:flex;flex-direction:column;gap:8px}
+.install b{font:19px/1.1 var(--slab);font-weight:400}
+.install p{margin:0;font-size:15px}
+.install .btn{align-self:flex-start;padding:0 18px;width:auto}
+.install .ix{position:absolute;top:6px;right:6px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.install .ix svg,.steps svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px}
+.steps h3{font:18px var(--slab);color:var(--gold);margin:6px 0 2px}
+.steps ol{margin:0 0 12px;padding-left:22px;font-size:17px}
+.steps li{margin:4px 0}
