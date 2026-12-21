@@ -140,11 +140,24 @@ window.DMM = (function () {
     if (cur && cur.a && cur.a[name]) cur.a[name](b.dataset.v, b, e);
   });
 
-  /* terugknop van de telefoon: terug naar start */
-  window.addEventListener('popstate', () => { if (cur && cur.game) D.home(true); });
+  /* terugknop van de telefoon: terug naar start. depth = hoeveel stappen we zelf in de geschiedenis hebben gezet */
+  let depth = 0;
+  const push = () => { try { history.pushState({ g: 1 }, ''); depth++; } catch (e) { } };
+  window.addEventListener('popstate', () => {
+    depth = Math.max(0, depth - 1);
+    if (cur && (cur.game || cur.sub)) {
+      if (depth) { try { history.go(-depth); } catch (e) { } depth = 0; }
+      D.home(true);
+    }
+  });
+  D.openSub = function (scr) {
+    scr.sub = true;
+    push();
+    D.show(scr);
+  };
   D.startGame = function (scr) {
     scr.game = true;
-    try { history.pushState({ g: 1 }, ''); } catch (e) { }
+    push();
     D.wake(true);
     D.show(scr);
     D.firstHelp(scr);
@@ -155,8 +168,9 @@ window.DMM = (function () {
     if (scr.help && !seen[id]) { seen[id] = 1; store.set('seen', seen); setTimeout(() => D.sheet(scr.help), 250); }
   };
   D.home = function (fromPop) {
-    if (cur && cur.game && !fromPop) { try { history.back(); } catch (e) { } }
+    if (!fromPop && depth) { try { history.go(-depth); } catch (e) { } depth = 0; }
     D.wake(false);
+    document.querySelectorAll('[data-ov]').forEach(o => o.remove()); // schermvullende minigames (vingers, reactie) ook sluiten
     D.show(D.homeScreen);
   };
 
@@ -165,6 +179,7 @@ window.DMM = (function () {
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
     share: '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
+    ios: '<path d="M8 9H6v11h12V9h-2"/><path d="M12 3v11M8.5 6.5L12 3l3.5 3.5"/>',
     glass: '<path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.6 9h10.8"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
