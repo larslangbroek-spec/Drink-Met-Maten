@@ -1,4 +1,4 @@
-/* Drink Met Maten - kern: opslag, spelers, geluid, schermen, slokkenteller.
+/* Wie Drinkt - kern: opslag, spelers, geluid, schermen, slokkenteller.
    Spellen houden hun eigen toestand in één object (S) en veranderen die alleen via acties.
    Zo kan dezelfde toestand later over meerdere telefoons gedeeld worden. */
 window.DMM = (function () {

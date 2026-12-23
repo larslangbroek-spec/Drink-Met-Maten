@@ -77,7 +77,7 @@
   D.installHtml = function () {
     if (isApp() || D.store.get('installHide', 0) || !(isIos() || isAndroid() || installEvt)) return '';
     return '<div class="install"><button class="ix" data-a="installhide" aria-label="Melding sluiten">' + D.icon('x') + '</button>' +
-      '<b>Zet Drink Met Maten op je beginscherm</b><p>Dan opent hij als app, ook zonder internet.</p>' +
+      '<b>Zet Wie Drinkt op je beginscherm</b><p>Dan opent hij als app, ook zonder internet.</p>' +
       (installEvt ? '<button class="btn sm gold" data-a="install">App installeren</button>' : '<button class="btn sm gold" data-a="installhow">Laat zien hoe</button>') + '</div>';
   };
   D.installSteps = function () {
@@ -90,7 +90,7 @@
   D.homeScreen = {
     html() {
       return '<main>' +
-        '<div class="hero"><div><h1 class="logo">Drink<em>met maten</em></h1>' +
+        '<div class="hero"><div><h1 class="logo">Wie<em>drinkt</em></h1>' +
           '<button class="sharebtn" data-a="sharesite">' + D.icon('share') + 'Stuur naar je maten</button></div>' + D.art('viltje') + '</div>' +
         '<div class="sec"><span>Maten (' + D.players.length + ')</span>' +
         (D.players.length ? '<span class="secb">' + (D.players.length > 1 ? '<button data-a="shuffle">Husselen</button>' : '') + '<button data-a="clear">Wissen</button></span>' : '') + '</div>' +
@@ -149,7 +149,7 @@
       async sharesite() {
         D.sfx.tap();
         const url = 'https://' + D.siteUrl() + '/', text = 'Drankspellen op één telefoon. Gratis, geen reclame:';
-        try { if (navigator.share) { await navigator.share({ title: 'Drink Met Maten', text, url }); return; } }
+        try { if (navigator.share) { await navigator.share({ title: 'Wie Drinkt', text, url }); return; } }
         catch (e) { if (e && e.name === 'AbortError') return; }
         try { await navigator.clipboard.writeText(text + ' ' + url); D.toast('Link gekopieerd. Plak hem in de groepsapp'); }
         catch (e) { location.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); }

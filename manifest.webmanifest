@@ -1,6 +1,6 @@
 {
-  "name": "Drink Met Maten",
-  "short_name": "Drink Met Maten",
+  "name": "Wie Drinkt",
+  "short_name": "Wie Drinkt",
   "description": "Drankspellen voor op één telefoon",
   "start_url": "./",
   "scope": "./",

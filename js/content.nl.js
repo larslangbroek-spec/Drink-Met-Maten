@@ -1,4 +1,4 @@
-/* Alle teksten van Drink Met Maten (Nederlands).
+/* Alle teksten van Wie Drinkt (Nederlands).
    Een andere taal: kopieer dit bestand naar content.xx.js en vertaal alleen de teksten.
 
    Kaartjes voor Maten Mix: "soort|tekst" of "soort|tekst|einde".
