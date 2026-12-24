@@ -1,4 +1,4 @@
-# Drink Met Maten
+# Wie Drinkt
 
 Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (Braaf, Ondeugend, 18+) en spelen.
 
@@ -11,6 +11,6 @@ Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (
 - `js/games/*.js`: elk spel houdt zijn toestand in één object `S` en verandert dat alleen via acties, zodat het later over meerdere telefoons gedeeld kan worden.
 - `sw.js`: offline spelen. Verhoog `VERSION` bij elke wijziging.
 - `js/launch.js`: 18+-scherm, "nieuwe avond?"-vraag, uitslag met prijzen en deelbaar plaatje.
-- Bezoekers: GoatCounter (zonder cookies) op drinkmetmaten.goatcounter.com.
+- Bezoekers: GoatCounter (zonder cookies) op wiedrinkt.goatcounter.com.
 
 Drink met verstand. Alleen voor 18+.

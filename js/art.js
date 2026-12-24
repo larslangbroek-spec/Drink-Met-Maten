@@ -1,4 +1,4 @@
-/* Tekeningen (SVG) voor Drink Met Maten */
+/* Tekeningen (SVG) voor Wie Drinkt */
 window.DMM_ART = {
   viltje: '<svg class="viltje" viewBox="0 0 100 100" aria-hidden="true"><circle cx="53" cy="54" r="44" fill="#ff4fa3"/><circle cx="48" cy="48" r="44" fill="#ffd400"/><circle cx="48" cy="48" r="37" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="4 4"/><text x="48" y="44" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="15" fill="#1a1a1a">PROOST</text><text x="48" y="62" text-anchor="middle" font-family="Archivo Black,Arial Black,sans-serif" font-size="11" fill="#1a1a1a">MATEN</text></svg>',
   mix: '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#ff4fa3"/><circle cx="25" cy="25" r="22" fill="#ffd400"/><circle cx="25" cy="25" r="17" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M17 19h16M17 25h12M17 31h14" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/></svg>',

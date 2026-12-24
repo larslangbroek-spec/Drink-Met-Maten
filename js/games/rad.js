@@ -33,7 +33,7 @@
     return '<div class="wheel"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="164" cy="168" r="156" fill="#0e2a1e"/>' +
       '<g id="wh" style="transform:rotate(' + S.rot + 'deg);transform-origin:160px 160px">' + g + pegs + '</g>' +
       '<circle cx="160" cy="160" r="152" fill="none" stroke="#7a5a2a" stroke-width="7"/><circle cx="160" cy="160" r="26" fill="#17402e" stroke="#e8b04b" stroke-width="5"/>' +
-      '<text x="160" y="166" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="15" fill="#e8b04b">DMM</text></svg>' +
+      '<text x="160" y="166" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="15" fill="#e8b04b">WD</text></svg>' +
       '<svg class="pin" viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48L4 14a16 16 0 1 1 32 0z" fill="#ffd400" stroke="#1a1a1a" stroke-width="3"/><circle cx="20" cy="16" r="6" fill="#ff4fa3"/></svg></div>';
   }
 

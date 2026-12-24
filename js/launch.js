@@ -7,7 +7,7 @@
   /* ---------- 18+-scherm ---------- */
   const gate = {
     html() {
-      return '<main class="gate"><h1 class="logo">Drink<em>met maten</em></h1>' + D.art('viltje') +
+      return '<main class="gate"><h1 class="logo">Wie<em>drinkt</em></h1>' + D.art('viltje') +
         '<h2>Ben je 18 of ouder?</h2>' +
         '<p>Dit is een drankspel. Alleen voor 18+.</p>' +
         '<ul><li>Drink met mate. Water tussendoor telt ook.</li><li>Een opdracht weigeren mag altijd.</li><li>Nooit rijden na drinken.</li></ul>' +
@@ -87,7 +87,7 @@
     return lines;
   }
   function clean(h) { return String(h).replace(/<[^>]*>/g, ''); }
-  D.siteUrl = () => (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, '') || 'drinkmetmaten';
+  D.siteUrl = () => (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, '') || 'wiedrinkt.nl';
   D.resultImage = async function () {
     try { await Promise.all(['64px "Alfa Slab One"', '40px "Archivo Black"', '700 30px Karla', '30px Karla'].map(f => document.fonts.load(f))); } catch (e) { }
     const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -95,8 +95,8 @@
     const g = c.createRadialGradient(W / 2, 0, 50, W / 2, 200, 1300); g.addColorStop(0, '#2c6b4f'); g.addColorStop(.7, '#17402e'); g.addColorStop(1, '#0e2a1e');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.textAlign = 'center';
-    c.fillStyle = '#f3ead3'; c.font = '92px "Alfa Slab One", Georgia, serif'; c.fillText('Drink', W / 2, 150);
-    c.fillStyle = '#e8b04b'; c.font = '60px "Alfa Slab One", Georgia, serif'; c.fillText('met maten', W / 2, 222);
+    c.fillStyle = '#f3ead3'; c.font = '92px "Alfa Slab One", Georgia, serif'; c.fillText('Wie', W / 2, 150);
+    c.fillStyle = '#e8b04b'; c.font = '60px "Alfa Slab One", Georgia, serif'; c.fillText('drinkt', W / 2, 222);
     c.fillStyle = 'rgba(243,234,211,.75)'; c.font = '700 34px Karla, sans-serif';
     c.fillText('Uitslag van ' + new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), W / 2, 290);
     // groot viltje met de winnaar
@@ -129,7 +129,7 @@
     D.toast('Plaatje maken...', 1200);
     const blob = await D.resultImage();
     if (!blob) return D.toast('Plaatje maken lukte niet');
-    const file = new File([blob], 'drink-met-maten-uitslag.png', { type: 'image/png' });
+    const file = new File([blob], 'wie-drinkt-uitslag.png', { type: 'image/png' });
     const text = 'Uitslag van vanavond. Speel ook: https://' + D.siteUrl();
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
