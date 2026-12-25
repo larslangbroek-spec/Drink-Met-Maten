@@ -32,7 +32,7 @@ window.DMM = (function () {
   const WN = { 'één': 1, 'een': 1, 'twee': 2, 'drie': 3, 'vier': 4, 'vijf': 5 };
   const NUM = '(<b>)?(\\d+)(</b>)?';
   const XRE = new RegExp(
-    '((?:[Dd]rink(?:t|en)?|[Dd]eel(?:t)?|[Nn]eem(?:t)?)(?:\\s+(?:er|je|jij|hij|ze|allebei|samen|zelf|nog|dan|<u>[^<]*</u>))*\\s+)' + NUM + '(?![\\d.,]\\d)' +
+    '((?:[Dd]rink(?:t|en)?|[Dd]eel(?:t)?|[Nn]eem(?:t)?|kost)(?:\\s+(?:er|je|jij|hij|ze|allebei|samen|zelf|nog|dan|<u>[^<]*</u>))*\\s+)' + NUM + '(?![\\d.,]\\d)' +
     '|' + NUM + '(\\s+(?:extra\\s+)?)(slok(?:je|jes|ken)?|drinkt|drinken)\\b' +
     '|\\b([Éé]én|[Ee]en|[Tt]wee|[Dd]rie|[Vv]ier|[Vv]ijf)\\s+(slok|slokken)\\b', 'g');
   D.xt = function (h) {
@@ -192,7 +192,7 @@ window.DMM = (function () {
     opt = opt || {};
     return '<div class="bar"><button class="ib" data-a="' + (opt.back || 'home') + '" aria-label="Stoppen">' + D.icon(opt.back ? 'back' : 'x') + '</button>' +
       '<h1>' + esc(title) + (D.settings.extreme ? '<span class="xb">x' + D.XF + '</span>' : '') + '</h1>' +
-      (opt.help ? '<button class="ib" data-a="help" aria-label="Uitleg">' + D.icon('help') + '</button>' : '') +
+      (opt.help ? '<button class="ib regels" data-a="help">Regels</button>' : '') +
       '<button class="ib" data-a="sips" aria-label="Slokkenteller">' + D.icon('glass') + '<span class="cnt" id="sipcnt">' + D.totalSips() + '</span></button></div>';
   };
 

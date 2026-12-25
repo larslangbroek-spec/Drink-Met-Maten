@@ -92,7 +92,7 @@
   }
 
   const screen = {
-    help: '<h2>Paardenrace</h2><div class="howto">' + T.how.paarden + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('paarden', 'Paardenrace'),
     leave: stopAuto,
     html() {
       if (S.phase === 'bet') {

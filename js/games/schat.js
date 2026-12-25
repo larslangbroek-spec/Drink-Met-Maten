@@ -78,7 +78,7 @@
     (S.q.live ? '<div class="n">' + esc(S.q.who) + ' schat niet mee</div>' : '') + '</div>';
 
   const screen = {
-    help: '<h2>Schatten met inzet</h2><div class="howto">' + T.how.schat + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('schat', 'Schatten met inzet'),
     html() {
       const bar = D.bar('Schatten', { help: true });
       const ph = S.phase;

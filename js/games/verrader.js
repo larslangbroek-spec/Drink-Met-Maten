@@ -24,7 +24,7 @@
   }
 
   const screen = {
-    help: '<h2>Verrader</h2><div class="howto">' + T.how.verrader + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('verrader', 'Verrader'),
     html() {
       const spyNames = S.spies.map(i => D.players[i]);
       if (S.phase === 'talk') {

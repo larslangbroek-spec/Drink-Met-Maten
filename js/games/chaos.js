@@ -277,17 +277,17 @@
   }
 
   function tableHtml() {
-    const rows = D.players.map((p, i) => {
-      const h = S.hands[p];
-      return '<div class="' + (i === S.p ? 'me' : '') + '"><b>' + esc(p) + '</b><div class="tc">' +
-        (h.length ? h.map(c => '<button class="tchip k-' + byId[c.id].kind + '" data-a="peek" data-v="' + c.uid + '">' + esc(byId[c.id].name) + '<i>' + c.left + '</i></button>').join('') : '<span class="none">geen kaarten</span>') +
-        '</div></div>';
-    }).join('');
-    return (S.law ? '<div class="law"><span class="tl">Tafelwet</span>' + num(esc(S.law)) + '</div>' : '') + '<div class="sec"><span>Op tafel</span>' + (S.mult > 1 ? '<span class="infl">Inflatie ' + S.mult + 'x</span>' : '') + (S.dir < 0 ? '<span class="infl">Andersom</span>' : '') + '</div><div class="table">' + rows + '</div>';
+    /* wie aan de beurt is bovenaan; wie niks heeft samen op één regel */
+    const ps = D.players.slice(S.p).concat(D.players.slice(0, S.p)), leeg = ps.filter(p => !S.hands[p].length);
+    const rows = ps.filter(p => S.hands[p].length).map(p => '<div class="' + (p === D.players[S.p] ? 'me' : '') + '"><b>' + esc(p) + '</b><div class="tc">' +
+      S.hands[p].map(c => '<button class="tchip k-' + byId[c.id].kind + '" data-a="peek" data-v="' + c.uid + '"><span><b>' + esc(byId[c.id].name) + '</b><small>' +
+        fill(byId[c.id].txt, p, c.partner, c.r) + '</small></span><i>nog ' + c.left + '</i></button>').join('') + '</div></div>').join('') +
+      (leeg.length ? '<div class="none">Geen kaarten: ' + leeg.map(esc).join(', ') + '</div>' : '');
+    return (S.law ? '<div class="law"><span class="tl">Tafelwet</span>' + num(esc(S.law)) + '</div>' : '') + '<div class="sec"><span>Wie heeft wat</span>' + (S.mult > 1 ? '<span class="infl">Inflatie ' + S.mult + 'x</span>' : '') + (S.dir < 0 ? '<span class="infl">Andersom</span>' : '') + '</div><div class="table">' + rows + '</div>';
   }
 
   const screen = {
-    help: '<h2>Chaoskaarten</h2><div class="howto">' + T.how.chaos + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('chaos', 'Chaoskaarten'),
     html() {
       const nxt = S.again ? D.players[S.p] : D.players[nextIdx(S.skip ? 2 : 1)];
       return D.bar('Chaoskaarten', { help: true }) + '<main>' +

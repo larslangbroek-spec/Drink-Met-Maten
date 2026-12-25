@@ -64,7 +64,7 @@
   }
 
   const screen = {
-    help: '<h2>De Bom</h2><div class="howto">' + T.how.bom + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('bom', 'De Bom'),
     leave() { stop(); document.querySelectorAll('.boom').forEach(x => x.remove()); },
     html() {
       const who = D.players[S.holder], next = D.players[(S.holder + 1) % D.players.length];

@@ -15,7 +15,7 @@
     else out = tk(R.braaf, 5).concat(tk(R.ondeugend, 4), tk(R.x, 3));
     return sh(out);
   }
-  function newGame() { S = { segs: segs(), rot: 0, p: D.rnd(D.players.length), spinning: false, res: null, spins: 0, dbl: false }; }
+  function newGame() { S = { segs: segs(), rot: 0, p: D.rnd(D.players.length), spinning: false, res: null, spins: 0, dbl: false, blijft: [] }; }
 
   function wheel() {
     const n = S.segs.length, a = 360 / n, r = 150, cx = 160, cy = 160;
@@ -67,16 +67,19 @@
     if (sg[2] === 'R' && D.players.length > 1) D.drink(R, n2);
     const good = /Veilig|Jackpot|Deel|Nog een keer/.test(sg[0]);
     if (sg[0] === 'Jackpot' || sg[0] === 'Nog een keer') { D.sfx.win(); D.confetti(); } else if (good) D.sfx.good(); else { D.sfx.bad(); D.vibe(120); }
+    S.blijft = S.blijft.filter(b => b.duur !== 'draai');
+    const b = D.blijft('rad', sg[1], [who, other]);
+    if (b) S.blijft.push(Object.assign(b, { p: S.p, nog: b.duur === 'spel' ? 'hele spel' : b.duur === 'draai' ? '1 draai' : 'tot ' + who + ' draait' }));
     S.res = { txt, again: sg[0] === 'Nog een keer', label: sg[0] };
     D.redraw();
   }
 
   const screen = {
-    help: '<h2>Fien Rad</h2><div class="howto">' + T.how.rad + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('rad', 'Fien Rad'),
     html() {
       const who = D.players[S.p];
       return D.bar('Fien Rad', { help: true }) + '<main><div class="turn">' + (S.res ? S.res.label : 'Aan de beurt') + '<b>' + esc(who) + '</b></div>' + wheel() +
-        '<div class="msg wres' + (S.res ? ' pop good' : '') + '">' + (S.res ? esc(S.res.txt) : 'Tik op draai en hou je glas vast.') + '</div></main>' +
+        '<div class="msg wres' + (S.res ? ' pop good' : '') + '">' + (S.res ? esc(S.res.txt) : 'Tik op draai en hou je glas vast.') + '</div>' + D.lijst(S.blijft) + '</main>' +
         '<div class="foot">' + (S.res && !S.res.again ? '<button class="btn" data-a="next">Volgende: ' + esc(D.players[(S.p + 1) % D.players.length]) + '</button>' :
           '<button class="btn" data-a="spin">Draai!</button>') + '</div>';
     },
@@ -84,6 +87,7 @@
       spin,
       next() {
         S.p = (S.p + 1) % D.players.length; S.res = null; D.sfx.tap();
+        S.blijft = S.blijft.filter(b => b.duur !== 'beurt' || b.p !== S.p);
         // na elke volle ronde een nieuw rad met andere vakken
         if (S.spins >= D.players.length) { S.spins = 0; S.segs = segs(); D.toast('Nieuw rad, nieuwe ellende'); }
         D.redraw();
