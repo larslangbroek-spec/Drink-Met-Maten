@@ -61,7 +61,7 @@
   }
 
   const screen = {
-    help: '<h2>Valstrik</h2><div class="howto">' + T.how.val + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('val', 'Valstrik'),
     html() {
       const bar = D.bar('Valstrik', { help: true });
       if (S.phase === 'plaats') {

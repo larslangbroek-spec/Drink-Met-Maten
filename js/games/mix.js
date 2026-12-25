@@ -3,20 +3,43 @@
   'use strict';
   const esc = D.esc, T = D.T;
   const ROUND = 40;
-  const KIND = { o: 'Opdracht', i: 'Iedereen', d: 'Duel', r: 'Nieuwe regel', t: 'Tegen de klok', g: 'Minigame', s: 'Wie van jullie...', n: 'Ik heb nog nooit' };
+  const DUUR = 6; // zoveel viltjes blijft een regel gelden
+  const KIND = { o: 'Opdracht', i: 'Iedereen', d: 'Duel', r: 'Blijft gelden', t: 'Tegen de klok', g: 'Minigame', s: 'Wie van jullie', n: 'Ik heb nog nooit' };
+  const KOP = { o: 'Aan zet', i: 'Geldt dit voor jou?', d: 'Tegen elkaar', t: 'Aan zet', g: 'Op het scherm', s: 'Tel af en wijs tegelijk iemand aan', n: 'Heb jij dit wel gedaan?' };
   const CLS = { r: 't-regel', g: 't-game', s: 't-stem', n: 't-nooit' };
   const GAMES = {
     duel: { k: 2, q: 'Sneltik-duel! {A} tegen {B}. Leg de telefoon tussen jullie in.', btn: 'Start duel' },
     reactie: { k: 2, q: 'Reactie-duel! {A} tegen {B}. Wie het snelst tikt als het scherm geel wordt.', btn: 'Start duel' },
-    vinger: { k: 0, q: 'Vingerkiezer! Iedereen één vinger op het scherm. De app kiest een pechvogel.', btn: 'Start' }
+    vinger: { k: 0, q: 'Vingerkiezer! Iedereen één vinger op het scherm. De app kiest een pechvogel. De pechvogel drinkt 2.', btn: 'Start' }
   };
 
   function needs(t) { return (t.match(/\{[ABC]\}/g) || []).reduce((m, x) => Math.max(m, ' ABC'.indexOf(x[1])), 0); }
   function fill(t, names) { return esc(t).replace(/\{([ABC])\}/g, (_, l) => '<u>' + esc(names['ABC'.indexOf(l)]) + '</u>'); }
 
+  /* tekst in tweeën: wat moet je doen, en wat kost of oplevert het */
+  const DRINK = /slok|\bdrink|\bdeelt?\b|\bkost \d|\ballebei \d/i;
+  function splits(t) {
+    const m = t.match(/^((?:[^.!?]|\.\d)*?),? (of drink \d|of \d+ slokken|(?:drinkt|deelt) \d)/);
+    if (m && !/\bjij$/.test(m[1])) return [m[1], t.slice(m[0].length - m[2].length)];
+    const z = t.split(/(?<=[.!?])\s+/);
+    let i = z.findIndex((s, k) => k && DRINK.test(s));
+    if (i < 1 || /^Maar /.test(z[i])) return [t, ''];
+    if (i > 1 && z[i - 1].endsWith('?')) i--; // "Lukt het niet?" hoort bij de straf
+    return [z.slice(0, i).join(' '), z.slice(i).join(' ')];
+  }
+  const hoofd = t => t.replace(/^(\{[ABC]\}|.)/, x => x.length > 1 ? x : x.toUpperCase());
+  /* wie is er aan zet; die naam staat boven het viltje en hoeft er niet nog eens op */
+  function wie(c) {
+    const m = c.text.match(/^\{A\} (en|tegen) \{B\}(?:: |, )?/);
+    if (m) return [c.names[0] + ' ' + m[1] + ' ' + c.names[1], /[:,] $/.test(m[0]) ? c.text.slice(m[0].length) : c.text];
+    if (c.kind === 'g' && c.names.length > 1) return [c.names[0] + ' tegen ' + c.names[1], c.text];
+    if (/^\{A\}/.test(c.text)) return [c.names[0], c.text.replace(/^\{A\}, /, '')];
+    return ['Iedereen', c.text.replace(/^Nieuwe regel: /, '')];
+  }
+
   let S;
   function newRound() {
-    S = { i: 0, rules: [], card: null, mixBag: D.bag(T.mix), nooitBag: D.bag(T.nooit), meestBag: D.bag(T.meest), lastGame: -9, recent: [] };
+    S = { i: 0, rules: [], klaar: [], card: null, mixBag: D.bag(T.mix), nooitBag: D.bag(T.nooit), meestBag: D.bag(T.meest), lastGame: -9, recent: [] };
     draw();
   }
 
@@ -34,43 +57,52 @@
       }
       if (S.recent.includes(text)) continue;
       if (kind === 'g' && (S.i - S.lastGame < 5 || S.i < 2)) continue;
-      if (kind === 'r' && S.rules.length >= 2) continue;
       const k = gm ? GAMES[gm].k : needs(text);
       if (k > D.players.length) continue;
       const names = D.who(Math.max(k, 0));
+      const regel = kind === 'r' || kind === 'o' ? D.blijft('mix', text, names) : null;
+      if (kind === 'r' || regel) {
+        // hooguit twee regels tegelijk, en nooit twee over hetzelfde
+        if (!regel || S.rules.length >= 2 || S.rules.some(r => r.titel === regel.titel)) continue;
+        kind = 'r';
+        text = text.replace(/(tot je volgende beurt|de rest van (?:de|deze) (?:ronde|avond))/i, x => (x[0] === 'T' ? 'De' : 'de') + ' komende ' + DUUR + ' viltjes');
+      }
       if (kind === 'g') S.lastGame = S.i;
       S.recent.push(text); if (S.recent.length > 60) S.recent.shift();
-      return { kind, text, end, level, sec, gm, names };
+      return { kind, text, end, level, sec, gm, names, regel };
     }
     return { kind: 'i', text: 'Proost! Iedereen 1 slok.', level: 'braaf', names: [] };
   }
 
   function draw() {
-    // regels laten aflopen
-    const gone = [];
-    S.rules = S.rules.filter(r => { r.left--; if (r.left <= 0) { gone.push(r); return false; } return true; });
-    S.card = makeCard();
-    if (S.card.kind === 'r') S.rules.push({ text: S.card.text, end: S.card.end, names: S.card.names, left: 4 + D.rnd(4) });
+    // regels laten aflopen; wat net voorbij is staat nog één viltje in het lijstje
+    S.klaar = [];
+    S.rules = S.rules.filter(r => { r.left--; if (r.left <= 0) { S.klaar.push(r.eind); return false; } return true; });
+    const c = S.card = makeCard();
+    if (c.regel) S.rules.push(Object.assign(c.regel, { left: DUUR + 1, eind: c.end ? c.end.replace(/\{([ABC])\}/g, (_, l) => c.names['ABC'.indexOf(l)] || '') : c.regel.titel + ' (' + c.regel.wie + ')' }));
     S.i++;
     D.redraw();
     D.sfx.flip();
-    gone.forEach((r, i) => setTimeout(() => D.toast('Regel voorbij: ' + r.end.replace(/\{([ABC])\}/g, (_, l) => r.names['ABC'.indexOf(l)] || '')), 300 + i * 2300));
   }
 
+  /* regels van eerdere viltjes; de nieuwe staat al groot op het viltje zelf */
+  const oud = () => S.rules.filter(r => r !== S.card.regel);
+
   function cardHtml(c) {
-    const kind = c.level === 'x' ? '18+ · ' + KIND[c.kind] : KIND[c.kind];
-    let foot = '';
-    if (c.kind === 's') foot = 'Tel af en wijs tegelijk. Meeste vingers drinkt 2.';
-    if (c.kind === 'n') foot = 'Wel gedaan? Drink 1.';
-    if (c.kind === 'r') foot = 'Geldt voor een paar beurten.';
-    const q = fill(c.text, c.names);
-    return '<div class="coaster in ' + (CLS[c.kind] || '') + (c.level === 'x' && !CLS[c.kind] ? ' t-heet' : '') + '" data-a="next" role="button" tabindex="0" aria-label="Volgende viltje">' +
-      '<span class="k">' + kind + '</span><div class="q' + (c.text.length > 120 ? ' xl' : c.text.length > 78 ? ' long' : '') + '">' + q + '</div>' +
-      (foot ? '<div class="n">' + foot + '</div>' : '') + '</div>';
+    const kind = (c.level === 'x' ? '18+ · ' : '') + KIND[c.kind];
+    const [naam, tekst] = wie(c);
+    let [doe, straf] = splits(tekst);
+    if (c.kind === 's') straf = 'Meeste vingers drinkt 2.';
+    if (c.kind === 'n') straf = 'Wel gedaan? Drink 1.';
+    const kop = c.kind === 'r' ? 'Geldt de komende ' + DUUR + ' viltjes voor' : c.kind === 'i' && !/^Iedereen (die|met) /.test(c.text) ? 'Allemaal tegelijk' : KOP[c.kind];
+    return '<div class="turn mixwie"><span>' + kop + '</span><b>' + esc(naam) + '</b></div>' +
+      '<div class="coaster mixc in ' + (oud().length || S.klaar.length ? 'klein ' : '') + (CLS[c.kind] || '') + (c.level === 'x' && !CLS[c.kind] ? ' t-heet' : '') + '" data-a="next" role="button" tabindex="0" aria-label="Volgende viltje">' +
+      '<span class="k">' + kind + '</span><div class="q' + (doe.length > 110 ? ' xl' : doe.length > 70 ? ' long' : '') + '">' + fill(hoofd(doe), c.names) + '</div></div>' +
+      (straf ? '<div class="straf">' + fill(hoofd(straf), c.names) + '</div>' : '');
   }
 
   const screen = {
-    help: '<h2>Maten Mix</h2><div class="howto">' + T.how.mix + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('mix', 'Maten Mix'),
     html() {
       const c = S.card;
       let act = '';
@@ -79,7 +111,7 @@
       return D.bar('Maten Mix', { help: true }) +
         '<main><div class="prog" aria-label="Voortgang"><i style="width:' + (S.i / ROUND * 100) + '%"></i></div>' +
         cardHtml(c) +
-        (S.rules.filter(r => r.text !== c.text).length ? '<div class="rules">' + S.rules.filter(r => r.text !== c.text).map(r => '<div><b>Regel</b><span>' + fill(r.text.replace(/^Nieuwe regel: /, ''), r.names) + '</span></div>').join('') + '</div>' : '') +
+        D.lijst(oud().map(r => Object.assign({ nog: 'nog ' + r.left }, r)), S.klaar) +
         '</main><div class="foot">' + (act || '') + '<button class="btn' + (act ? ' alt' : '') + '" data-a="next">' + (S.i >= ROUND ? 'Uitslag' : 'Volgende') + '</button></div>';
     },
     a: {

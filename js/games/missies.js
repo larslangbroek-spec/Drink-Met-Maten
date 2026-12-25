@@ -31,7 +31,7 @@
 
   const screen = {
     game: true,
-    help: '<h2>Geheime Missies</h2><div class="howto">' + T.how.missies + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('missies', 'Geheime Missies'),
     html() {
       const best = Math.max(...D.players.map(p => S.pts[p]));
       return D.bar('Geheime Missies', { help: true }) + '<main>' +

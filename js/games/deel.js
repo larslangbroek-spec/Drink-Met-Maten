@@ -55,7 +55,7 @@
   const choiceBtns = '<div class="dos"><button class="dos-d" data-a="kies" data-v="delen">DELEN</button><button class="dos-s" data-a="kies" data-v="stelen">STELEN</button></div>';
 
   const screen = {
-    help: '<h2>Delen of Stelen</h2><div class="howto">' + T.how.deel + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('deel', 'Delen of Stelen'),
     leave() { stopTimer(); },
     html() {
       const bar = D.bar('Delen of Stelen', { help: true }), [a, b] = S.duo;

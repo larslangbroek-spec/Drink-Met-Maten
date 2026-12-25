@@ -73,7 +73,7 @@
   }
 
   const screen = {
-    help: '<h2>Slokkenbeurs</h2><div class="howto">' + T.how.beurs + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('beurs', 'Slokkenbeurs'),
     html() {
       const bar = D.bar('Slokkenbeurs', { help: true });
       const p = D.players[S.ti];

@@ -11,7 +11,7 @@
   }
 
   const screen = {
-    help: '<h2>Wie van ons</h2><div class="howto"><ol><li>Lees de vraag hardop voor.</li><li>Tik op de knop: de app telt af van 3.</li><li>Bij "Wijs!" wijst iedereen tegelijk naar een maat. Geen twijfel, geen overleg.</li><li>Tik aan wie de meeste vingers kreeg: die drinkt 2. Gelijkspel? Allebei drinken.</li><li>Wie zichzelf aanwijst, mag 1 slok uitdelen.</li></ol></div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('stem', 'Wie van ons'),
     html() {
       const q = S.q, lvl = q.level === 'x' ? '18+ · ' : '';
       let body = '<div class="coaster in t-stem" aria-live="polite"><span class="k">' + lvl + 'Wie van ons</span>' +

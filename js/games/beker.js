@@ -37,7 +37,7 @@
     const cups = [];
     for (let i = 0; i < n - 1; i++) cups.push(p[i % p.length]);
     cups.splice(D.rnd(n), 0, ['pech', 'BOEM', '{A} pakt de bom en drinkt {n}. Ronde voorbij.', 'A', 4]);
-    S = Object.assign(S || {}, { cups, open: cups.map(() => false), over: false, res: null, round: (S ? S.round : 0) + 1, dbl: false });
+    S = Object.assign(S || {}, { cups, open: cups.map(() => false), over: false, res: null, round: (S ? S.round : 0) + 1, dbl: false, blijft: S && S.blijft ? S.blijft.filter(b => b.duur === 'spel') : [] });
     if (!keepTurn || S.p == null) S.p = D.rnd(D.players.length);
   }
 
@@ -56,12 +56,14 @@
     else if (c[0] === 'geluk' || c[0] === 'kroon') D.sfx.win();
     else if (c[0] === 'leeg') D.sfx.good();
     else { D.sfx.flip(); D.vibe(40); }
+    const b = D.blijft('beker', c[2], [who, other]);
+    if (b) S.blijft.push(Object.assign(b, { nog: b.duur === 'spel' ? 'hele spel' : 'deze ronde' }));
     S.res = { cls: c[0] === 'pech' ? 'bad' : c[0] === 'geluk' || c[0] === 'kroon' || c[0] === 'leeg' ? 'good' : '', title: c[1], txt };
     D.redraw();
   }
 
   const screen = {
-    help: '<h2>Bekerroulette</h2><div class="howto">' + T.how.beker + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('beker', 'Bekerroulette'),
     html() {
       const who = D.players[S.p];
       const left = S.open.filter(x => !x).length;
@@ -69,7 +71,7 @@
         '<div class="turn">' + (S.over ? 'Ronde ' + S.round + ' voorbij' : 'Til een beker op') + '<b>' + esc(who) + '</b></div>' +
         '<div class="cups' + (S.fresh ? ' mix' : '') + '">' + S.cups.map((c, i) => '<button class="cup' + (S.open[i] ? ' up ' + c[0] : '') + '" data-a="lift" data-v="' + i + '" aria-label="Beker ' + (i + 1) + '"' + (S.open[i] ? ' disabled' : '') + '>' +
           '<span class="under">' + under(c[0]) + '</span><span class="top">' + CUP + '</span></button>').join('') + '</div>' +
-        '<div class="msg ' + (S.res ? S.res.cls + ' pop' : '') + '">' + (S.res ? '<b>' + esc(S.res.title) + '!</b> ' + S.res.txt : 'Nog ' + left + ' bekers. Onder één zit de bom (4 slokken). Onder de rest van alles.' + (S.dbl ? ' <b>De bom telt nu dubbel!</b>' : '')) + '</div>' +
+        '<div class="msg ' + (S.res ? S.res.cls + ' pop' : '') + '">' + (S.res ? '<b>' + esc(S.res.title) + '!</b> ' + S.res.txt : 'Nog ' + left + ' bekers. Onder één zit de bom (4 slokken). Onder de rest van alles.' + (S.dbl ? ' <b>De bom telt nu dubbel!</b>' : '')) + '</div>' + D.lijst(S.blijft) +
         '</main><div class="foot">' + (S.over ? '<button class="btn" data-a="again">Nieuwe ronde</button>' :
           S.res ? '<button class="btn" data-a="next">Volgende: ' + esc(D.players[(S.p + 1) % D.players.length]) + '</button>' : '') + '</div>';
     },

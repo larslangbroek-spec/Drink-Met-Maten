@@ -6,7 +6,7 @@
   let S;
 
   const screen = {
-    help: '<h2>Vingerkiezer</h2><div class="howto">' + T.how.vingers + '</div><button class="btn sm" data-s="close" style="width:100%">Snap ik</button>',
+    help: D.uitleg('vingers', 'Vingerkiezer'),
     html() {
       return D.bar('Vingerkiezer', { help: true }) + '<main>' +
         '<div class="turn">Iedereen een vinger op het scherm<b>Wie is de pechvogel?</b></div>' +

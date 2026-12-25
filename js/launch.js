@@ -24,6 +24,7 @@
     const last = store.get('lastSeen', 0);
     touch(true);
     if (!last || Date.now() - last < NIGHT || !D.players.length) return;
+    store.set('seen', {}); // nieuwe avond: uitleg van elk spel weer één keer tonen
     const had = D.totalSips();
     D.sheet('<h2>Nieuwe avond!</h2><p>Zelfde groep als vorige keer?</p>' +
       '<div class="chips" style="margin-bottom:14px">' + D.players.map(p => '<span class="chip plain">' + esc(p) + '</span>').join('') + '</div>' +
