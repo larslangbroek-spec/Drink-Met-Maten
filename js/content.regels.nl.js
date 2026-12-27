@@ -45,10 +45,11 @@
       drinkt: [['Allebei delen', 'allebei de halve pot uitdelen'], ['Eén steelt', 'de dief deelt de hele pot uit, de ander drinkt de hele pot'], ['Allebei stelen', 'allebei de hele pot drinken']],
       let: ['Bij elke naam zie je hoe vaak die maat al heeft gestolen.']
     },
-    val: {
-      doel: 'Loop van onder naar boven zonder in een val te trappen.',
-      stappen: ['Iedereen verstopt stiekem een val op het veld. Met 2 of 3 maten verstop je er twee.', 'Loop om de beurt omhoog: per rij één vakje, recht of schuin.', 'Een vakje waar al iemand liep, mag je niet meer kiezen.'],
-      drinkt: [['Je trapt in een val', 'je drinkt 2 en wie hem zette deelt 2 uit'], ['Je trapt in je eigen val', 'je drinkt 2'], ['Je haalt de bovenkant', 'je deelt 3 uit']]
+    zee: {
+      doel: 'Zorg dat jouw boot als laatste blijft drijven.',
+      stappen: ['Iedereen verstopt stiekem boten in dezelfde zee. Met 2 tot 4 maten krijg je er twee, met meer maten één.', 'Leg de telefoon op tafel en schiet om de beurt op één vakje.', 'Raak je de boot van een ander? Dan mag je nog een keer.'],
+      drinkt: [['Je schiet mis', 'niemand drinkt'], ['Je boot is geraakt', 'je drinkt 1'], ['Je boot zinkt', 'je drinkt 3'], ['Jouw boot blijft als laatste over', 'je deelt 3 uit']],
+      let: ['Boten van verschillende maten mogen over elkaar liggen. Eén schot kan dus meer boten raken, ook die van jezelf.', 'Al je boten kwijt? Je blijft gewoon meeschieten.']
     },
     paarden: {
       doel: 'Wed op het paard dat als eerste over de streep komt.',

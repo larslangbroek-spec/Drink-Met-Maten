@@ -1,4 +1,4 @@
-/* Teksten voor de spellen Schatten, Delen of Stelen, Valstrik en Slokkenbeurs.
+/* Teksten voor de spellen Schatten, Delen of Stelen, Zeeslag en Slokkenbeurs.
    Schattingsvragen: 'vraag|antwoord|eenheid'.
    - antwoord '?' = live vraag: {A} weet het echte antwoord (of doet het voor) en schat niet mee.
    - antwoord '#sips' = het totaal van de slokkenteller, '#sipsA' = de slokken van {A}. */
