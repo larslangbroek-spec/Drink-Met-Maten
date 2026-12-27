@@ -12,7 +12,7 @@
   /* spellen per categorie; een spel dat hier niet staat komt onder 'Overig' */
   const CATS = [
     { name: 'Kaarten en opdrachten', sub: 'Trek een kaart en doe wat er staat', ids: ['mix', 'chaos', 'stem', 'bom'] },
-    { name: 'Bluffen en tactiek', sub: 'Liegen, verraden en slim spelen', ids: ['verrader', 'missies', 'deel', 'val'] },
+    { name: 'Bluffen en tactiek', sub: 'Liegen, verraden en slim spelen', ids: ['verrader', 'missies', 'deel', 'zee'] },
     { name: 'Gokken en inzetten', sub: 'Zet slokken in en hoop op geluk', ids: ['paarden', 'schat', 'beurs'] },
     { name: 'Snel: wie drinkt?', sub: 'Eén tik en het lot beslist', ids: ['vingers', 'rad', 'beker'] }
   ];
