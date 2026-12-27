@@ -97,7 +97,7 @@
       const w = alive()[0];
       return bar + '<main><div class="turn">' + (w ? 'Laatste boot over' : 'Alles gezonken') + '<b>' + (w ? esc(w) + ' wint!' : 'Niemand wint') + '</b></div>' +
         gridHtml('einde') + lastHtml() +
-        '<div class="msg good">' + (w ? esc(w) + ' deelt 5 uit.' : 'De laatste boten gingen samen onder. Iedereen drinkt 1.') + '</div></main>' +
+        '<div class="msg good">' + (w ? esc(w) + ' deelt 3 uit.' : 'De laatste boten gingen samen onder. Iedereen drinkt 1.') + '</div></main>' +
         '<div class="foot"><button class="btn ghost" data-a="home">Stoppen</button><button class="btn" data-a="nieuw">Nog een keer</button></div>';
     },
     a: {
@@ -130,12 +130,12 @@
         const w = S.order[S.ti], hit = at(v);
         S.shots[v] = true;
         if (!hit.length) {
-          D.drink(w, 1); D.sfx.bad(); D.vibe(30);
-          S.last = { v, cls: '', text: '<b>Mis!</b> ' + esc(w) + ' drinkt 1.' };
+          D.sfx.flip(); D.vibe(30);
+          S.last = { v, cls: '', text: '<b>Mis!</b> ' + esc(w) + ' raakt alleen water.' };
         } else {
           const t = hit.map(b => {
             b.hits++;
-            const n = sunk(b) ? 5 : 2;
+            const n = sunk(b) ? 3 : 1;
             D.drink(b.p, n);
             return (b.p === w ? 'Eigen boot' : 'Boot van ' + esc(b.p)) + (sunk(b) ? ' gezonken' : ' geraakt') + ': ' + esc(b.p) + ' drinkt ' + n + '.';
           });

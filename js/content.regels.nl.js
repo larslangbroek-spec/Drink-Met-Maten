@@ -48,7 +48,7 @@
     zee: {
       doel: 'Zorg dat jouw boot als laatste blijft drijven.',
       stappen: ['Iedereen verstopt stiekem boten in dezelfde zee. Met 2 tot 4 maten krijg je er twee, met meer maten één.', 'Leg de telefoon op tafel en schiet om de beurt op één vakje.', 'Raak je de boot van een ander? Dan mag je nog een keer.'],
-      drinkt: [['Je schiet mis', 'je drinkt 1'], ['Je boot is geraakt', 'je drinkt 2'], ['Je boot zinkt', 'je drinkt 5'], ['Jouw boot blijft als laatste over', 'je deelt 5 uit']],
+      drinkt: [['Je schiet mis', 'niemand drinkt'], ['Je boot is geraakt', 'je drinkt 1'], ['Je boot zinkt', 'je drinkt 3'], ['Jouw boot blijft als laatste over', 'je deelt 3 uit']],
       let: ['Boten van verschillende maten mogen over elkaar liggen. Eén schot kan dus meer boten raken, ook die van jezelf.', 'Al je boten kwijt? Je blijft gewoon meeschieten.']
     },
     paarden: {
