@@ -12,8 +12,9 @@
   /* spellen per categorie; een spel dat hier niet staat komt onder 'Overig' */
   const CATS = [
     { name: 'Kaarten en opdrachten', sub: 'Trek een kaart en doe wat er staat', ids: ['mix', 'chaos', 'stem', 'bom'] },
+    { name: 'Quizzen', sub: 'Wie weet het, en wie doet alsof?', ids: ['weet', 'bluf', 'schat'] },
     { name: 'Bluffen en tactiek', sub: 'Liegen, verraden en slim spelen', ids: ['verrader', 'missies', 'deel', 'zee'] },
-    { name: 'Gokken en inzetten', sub: 'Zet slokken in en hoop op geluk', ids: ['paarden', 'schat', 'beurs'] },
+    { name: 'Gokken en inzetten', sub: 'Zet slokken in en hoop op geluk', ids: ['paarden', 'beurs'] },
     { name: 'Snel: wie drinkt?', sub: 'Eén tik en het lot beslist', ids: ['vingers', 'rad', 'beker'] }
   ];
   function tile(g) {
@@ -198,8 +199,9 @@
     }
   };
 
-  /* gedeelde eindscherm-opbouw */
-  D.endScreen = function (title, body, again) {
+  /* gedeelde eindscherm-opbouw; extra = { a: eigen knoppen, after: na het tekenen } */
+  D.endScreen = function (title, body, again, extra) {
+    extra = extra || {};
     D.show({
       game: true,
       html() {
@@ -207,7 +209,8 @@
           (D.totalSips() ? '<button class="btn gold sm" data-a="share">Deel de uitslag</button>' : '') + '</main>' +
           '<div class="foot"><button class="btn ghost" data-a="home">Ander spel</button><button class="btn" data-a="again">Nog een keer</button></div>';
       },
-      a: { again, share() { D.shareResults(); } }
+      after: extra.after,
+      a: Object.assign({ again, share() { D.shareResults(); } }, extra.a)
     });
   };
 
