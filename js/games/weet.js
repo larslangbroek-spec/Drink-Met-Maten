@@ -11,10 +11,13 @@
   function stopKlok() { if (stop) stop(); stop = null; }
 
   function draw() {
-    const x = S.bag(), [q, a] = x.text.split('|');
-    S.q = { q, a, level: x.level };
+    /* elke vierde vraag gaat over een maat: die speelt de ronde niet mee en weet zelf het antwoord */
+    const over = S.n % 4 === 0 ? D.who(1)[0] : null;
+    const x = (over ? S.maat : S.bag)(), [q, a] = x.text.split('|');
+    S.q = { q: over ? q.split('{A}').join(over) : q, a: a || '', over, level: x.level };
     S.wie = null; S.phase = 'vraag'; S.busy = false;
   }
+  const mee = () => D.players.filter(p => p !== S.q.over);
   function next() {
     stopKlok();
     if (S.n >= VRAGEN) return finish();
@@ -47,12 +50,12 @@
     D.sfx.win(); D.confetti();
     D.diplomaScreen('Dat weet jij niet', {
       naam: p, titel: 'de domste maat van de avond is', kop: 'Wist niet:', stempel: 'GEZAKT',
-      regels: S.mis.filter(m => m.p === p).map(m => ({ vet: m.q, dun: 'Goede antwoord: ' + m.a }))
+      regels: S.mis.filter(m => m.p === p).map(m => ({ vet: m.q, dun: m.over ? 'En dat noemt zich een vriend' : 'Antwoord: ' + m.a }))
     }, slimste, start);
   }
 
-  const kaart = (klein, onder) => '<div class="coaster in t-stem' + (klein ? ' mixc klein' : ' mixc groot') + '" aria-live="polite"><span class="k">' + (S.q.level === 'x' ? '18+ · ' : '') +
-    'Vraag ' + S.n + ' van ' + VRAGEN + '</span><div class="q' + (S.q.q.length > 72 ? ' xl' : S.q.q.length > 48 ? ' long' : '') + '">' + esc(S.q.q) + '</div>' + (onder || '') + '</div>';
+  const kaart = klein => '<div class="coaster in t-stem' + (klein ? ' mixc klein' : ' mixc groot') + '" aria-live="polite"><span class="k">' + (S.q.level === 'x' ? '18+ · ' : '') +
+    'Vraag ' + S.n + ' van ' + VRAGEN + '</span><div class="q' + (S.q.q.length > 72 ? ' xl' : S.q.q.length > 48 ? ' long' : '') + '">' + esc(S.q.q) + '</div>' + (S.q.over ? '<div class="n">' + esc(S.q.over) + ' speelt niet mee</div>' : '') + '</div>';
 
   const screen = {
     help: D.uitleg('weet', 'Dat weet jij niet'),
@@ -60,21 +63,21 @@
     html() {
       const bar = D.bar('Dat weet jij niet', { help: true }), p = S.wie;
       if (S.phase === 'vraag') {
-        return bar + '<main class="mid">' + kaart() + '<div class="msg">Weet je het? <b>Hou je mond.</b> Wijs straks de maat aan die dit niet weet.</div>' + stand() + '</main>' +
+        return bar + '<main class="mid">' + kaart() + '<div class="msg">' + (S.q.over ? nm(S.q.over) + ' zegt nog niks. Wijs straks de maat aan die dit niet weet.' : 'Weet je het? <b>Hou je mond.</b> Wijs straks de maat aan die dit niet weet.') + '</div>' + stand() + '</main>' +
           '<div class="foot"><button class="btn ghost smal" data-a="skip">Andere<br>vraag</button><button class="btn hoog" data-a="wijs">3, 2, 1... wijzen!</button></div>';
       }
       if (S.phase === 'wie') {
         return bar + '<main class="mid">' + kaart(true) + '<div class="sec midden"><span>Wie kreeg de meeste vingers?</span></div><div class="chips stemnames">' +
-          D.players.map(x => '<button class="chip plain" data-a="wie" data-v="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div></main>' +
+          mee().map(x => '<button class="chip plain" data-a="wie" data-v="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div></main>' +
           '<div class="foot"><button class="btn ghost" data-a="wijs">Opnieuw wijzen</button><button class="btn alt" data-a="gelijk">Gelijkspel</button></div>';
       }
       if (S.phase === 'antwoord') {
         return bar + '<main class="mid"><div class="turn">Geef antwoord<b>' + esc(p) + '</b></div>' + kaart(true) +
           (S.over ? D.klokHtml(S.over, TIJD) : '<div class="msg bad"><b>Tijd!</b> Geen antwoord is ook fout.</div>') + '</main>' +
-          '<div class="foot"><button class="btn hoog" data-a="toon">Toon het antwoord</button></div>';
+          '<div class="foot"><button class="btn hoog" data-a="toon">' + (S.q.over ? esc(S.q.over) + ', zeg het maar' : 'Toon het antwoord') + '</button></div>';
       }
       if (S.phase === 'oordeel') {
-        return bar + '<main class="mid"><div class="note vraagje">' + esc(S.q.q) + '</div><div class="antw' + (S.q.a.length > 40 ? ' lang' : S.q.a.length > 18 ? ' mid' : '') + '">' + esc(S.q.a) + '</div>' +
+        return bar + '<main class="mid"><div class="note vraagje">' + esc(S.q.q) + '</div><div class="antw' + (S.q.a.length > 40 ? ' lang' : S.q.a.length > 18 || S.q.over ? ' mid' : '') + '">' + (S.q.over ? esc(S.q.over) + ' zegt nu het goede antwoord' : esc(S.q.a)) + '</div>' +
           '<div class="sec midden"><span>Had ' + esc(p) + ' het goed?</span></div></main>' +
           '<div class="foot"><button class="btn hoog" data-a="fout">Fout</button><button class="btn gold hoog" data-a="goed">Goed</button></div>';
       }
@@ -82,12 +85,12 @@
         return bar + '<main class="mid"><div class="turn groot">Onderschat<b>' + esc(p) + ' wist het</b></div>' +
           '<div class="msg good">Iedereen die naar ' + nm(p) + ' wees, drinkt 2.</div>' +
           '<div class="sec"><span>Wees je iemand anders aan? Tik je naam uit.</span></div><div class="chips stemnames">' +
-          D.players.filter(x => x !== p).map(x => '<button class="chip plain" data-a="wijzer" data-v="' + esc(x) + '" aria-pressed="' + S.wijzers.includes(x) + '">' + esc(x) + '</button>').join('') + '</div>' +
+          mee().filter(x => x !== p).map(x => '<button class="chip plain" data-a="wijzer" data-v="' + esc(x) + '" aria-pressed="' + S.wijzers.includes(x) + '">' + esc(x) + '</button>').join('') + '</div>' +
           '<div class="note groot">' + S.zin + '</div></main>' +
           '<div class="foot"><button class="btn hoog" data-a="drink">' + (S.wijzers.length ? 'Drinken en door' : 'Niemand drinkt') + '</button></div>';
       }
       // fout
-      return bar + '<main class="mid"><div class="turn groot">Fout<b>' + esc(p) + '<!----> drinkt 3</b></div><div class="msg bad">' + esc(S.q.q) + '<br><b>' + esc(S.q.a) + '<!----></b></div>' +
+      return bar + '<main class="mid"><div class="turn groot">Fout<b>' + esc(p) + '<!----> drinkt 3</b></div><div class="msg bad">' + esc(S.q.q) + (S.q.over ? '' : '<br><b>' + esc(S.q.a) + '<!----></b>') + '</div>' +
         '<div class="note groot">' + S.zin + '</div>' + stand() + '</main>' +
         '<div class="foot"><button class="btn hoog" data-a="next">' + (S.n >= VRAGEN ? 'Naar het diploma' : 'Volgende vraag') + '</button></div>';
     },
@@ -102,7 +105,7 @@
       gelijk() {
         if (S.busy) return;
         D.sheet('<h2>Gelijkspel</h2><p>Tik aan wie evenveel vingers kregen. De app kiest wie moet antwoorden.</p><div class="chips stemnames" style="margin-bottom:14px">' +
-          D.players.map(p => '<button class="chip plain" data-s="t" data-p="' + esc(p) + '" aria-pressed="false">' + esc(p) + '</button>').join('') +
+          mee().map(p => '<button class="chip plain" data-s="t" data-p="' + esc(p) + '" aria-pressed="false">' + esc(p) + '</button>').join('') +
           '</div><button class="btn sm" data-s="ok" style="width:100%">Kies voor ons</button>', (v, b, close, el) => {
           if (v === 't') { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); D.sfx.tap(); }
           if (v === 'ok') {
@@ -115,14 +118,14 @@
       toon() { stopKlok(); S.phase = 'oordeel'; D.sfx.flip(); D.redraw(); },
       fout() {
         const p = S.wie;
-        S.fout[p] = (S.fout[p] || 0) + 1; S.mis.push({ p, q: S.q.q, a: S.q.a });
+        S.fout[p] = (S.fout[p] || 0) + 1; S.mis.push({ p, q: S.q.q, a: S.q.a, over: S.q.over });
         S.zin = zin(T.weetfout, p); S.phase = 'fout';
         D.redraw(); D.drink(p, 3); D.sfx.bad(); D.vibe([100, 50, 300]);
       },
       goed() {
         const p = S.wie;
         S.goed[p] = (S.goed[p] || 0) + 1;
-        S.wijzers = D.players.filter(x => x !== p); S.zin = zin(T.weetgoed, p); S.phase = 'wijzers';
+        S.wijzers = mee().filter(x => x !== p); S.zin = zin(T.weetgoed, p); S.phase = 'wijzers';
         D.sfx.win(); D.confetti(); D.redraw();
       },
       wijzer(p) {
@@ -136,7 +139,7 @@
 
   function start() {
     stopKlok();
-    S = { bag: D.bag(T.weet), n: 0, fout: {}, goed: {}, mis: [] };
+    S = { bag: D.bag(T.weet), maat: D.bag(T.weetmaat), n: 0, fout: {}, goed: {}, mis: [] };
     next();
     D.startGame(screen);
   }

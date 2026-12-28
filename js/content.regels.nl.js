@@ -67,7 +67,7 @@
       doel: 'Wijs de maat aan die het antwoord niet weet.',
       stappen: ['Lees de vraag hardop voor. Weet je het? Niks zeggen.', 'De app telt af. Bij "Wijs!" wijst iedereen tegelijk een maat aan.', 'Wie de meeste vingers krijgt, moet binnen 10 seconden antwoorden.'],
       drinkt: [['Antwoord fout of te laat', 'de aangewezen maat drinkt 3'], ['Antwoord goed', 'iedereen die naar die maat wees drinkt 2']],
-      let: ['Voorzeggen? Dan drink je zelf 2.', 'Bij gelijkspel kiest de app wie moet antwoorden.', 'Na 12 vragen krijgt de domste maat een diploma dat je kunt delen.']
+      let: ['Elke vierde vraag gaat over een maat. Die speelt dan niet mee en zegt zelf het goede antwoord.', 'Voorzeggen? Dan drink je zelf 2.', 'Bij gelijkspel kiest de app wie moet antwoorden.', 'Na 12 vragen krijgt de domste maat een diploma dat je kunt delen.']
     },
     bluf: {
       doel: 'Bied hoger dan je tegenstander, maar maak het wel waar.',
