@@ -63,6 +63,18 @@
       drinkt: [['Goed gewed', 'je deelt twee keer je inzet uit'], ['Fout gewed', 'je drinkt je inzet'], ['Verst ernaast geschat', 'je drinkt 2 extra']],
       let: ['Gaat de vraag over een maat, dan schat die niet mee maar geeft het echte antwoord. Weigeren? Dan drinkt hij 3.', 'Na 10 vragen komt de uitslag.']
     },
+    weet: {
+      doel: 'Wijs de maat aan die het antwoord niet weet.',
+      stappen: ['Lees de vraag hardop voor. Weet je het? Niks zeggen.', 'De app telt af. Bij "Wijs!" wijst iedereen tegelijk een maat aan.', 'Wie de meeste vingers krijgt, moet binnen 10 seconden antwoorden.'],
+      drinkt: [['Antwoord fout of te laat', 'de aangewezen maat drinkt 3'], ['Antwoord goed', 'iedereen die naar die maat wees drinkt 2']],
+      let: ['Elke vierde vraag gaat over een maat. Die speelt dan niet mee en zegt zelf het goede antwoord.', 'Voorzeggen? Dan drink je zelf 2.', 'Bij gelijkspel kiest de app wie moet antwoorden.', 'Na 12 vragen krijgt de domste maat een diploma dat je kunt delen.']
+    },
+    bluf: {
+      doel: 'Bied hoger dan je tegenstander, maar maak het wel waar.',
+      stappen: ['Twee maten krijgen een categorie, zoals biermerken.', 'Bied om de beurt hoeveel je er kunt noemen in 20 seconden. Elk bod moet hoger zijn.', 'Geloof je de ander niet? Tik op <b>Bewijs het maar!</b>', 'De ander noemt ze op. Een derde maat telt mee op de telefoon.'],
+      drinkt: [['Bod niet gehaald', 'je drinkt wat je tekortkomt, hooguit 5'], ['Bod wel gehaald', 'wie "bewijs het maar" zei drinkt 3']],
+      let: ['Dubbel of onzin telt niet. De groep beslist.', 'Na 8 rondes krijgt de grootste bluffer een diploma dat je kunt delen.']
+    },
     beurs: {
       doel: 'Word de rijkste door aandelen in je maten te kopen en verkopen.',
       stappen: ['Iedereen heeft 10 munten. Een aandeel is een stukje van een maat, met een prijs die stijgt en daalt.', 'Koop of verkoop per beurt 1 aandeel, of pas.', 'Daarna komt er nieuws dat de prijzen verandert.'],

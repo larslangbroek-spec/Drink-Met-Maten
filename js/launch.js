@@ -130,8 +130,10 @@
     D.toast('Plaatje maken...', 1200);
     const blob = await D.resultImage();
     if (!blob) return D.toast('Plaatje maken lukte niet');
-    const file = new File([blob], 'wie-drinkt-uitslag.png', { type: 'image/png' });
-    const text = 'Uitslag van vanavond. Speel ook: https://' + D.siteUrl();
+    D.shareImage(blob, 'wie-drinkt-uitslag.png', 'Uitslag van vanavond. Speel ook: https://' + D.siteUrl());
+  };
+  D.shareImage = async function (blob, naam, text) {
+    const file = new File([blob], naam, { type: 'image/png' });
     try {
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -139,5 +141,84 @@
     const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     D.toast('Plaatje opgeslagen');
+  };
+
+  /* ---------- diploma (1080x1350) ----------
+     d: { naam, titel, kop, regels: [{ vet, dun }], stempel } */
+  D.diploma = async function (d) {
+    try { await Promise.all(['64px "Alfa Slab One"', '40px "Archivo Black"', '700 30px Karla', '30px Karla'].map(f => document.fonts.load(f))); } catch (e) { }
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d'), slab = '"Alfa Slab One", Georgia, serif', block = '"Archivo Black", Impact, sans-serif', body = 'Karla, sans-serif';
+    c.fillStyle = '#17402e'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#f8f1de'; c.fillRect(36, 36, W - 72, H - 72);
+    c.strokeStyle = '#c8102e'; c.lineWidth = 10; c.strokeRect(62, 62, W - 124, H - 124);
+    c.strokeStyle = '#e8b04b'; c.lineWidth = 3; c.strokeRect(80, 80, W - 160, H - 160);
+    c.textAlign = 'center'; c.fillStyle = '#c8102e';
+    c.font = '140px ' + slab; c.fillText('Diploma', W / 2, 238);
+    c.fillStyle = '#555'; c.font = '34px ' + body; c.fillText('De hele groep verklaart dat', W / 2, 306);
+    // naam op een gele streep met roze schaduw
+    let fs = 118; c.font = fs + 'px ' + block;
+    while (c.measureText(d.naam).width > 760 && fs > 44) { fs -= 4; c.font = fs + 'px ' + block; }
+    const nw = c.measureText(d.naam).width + 90;
+    c.save(); c.translate(W / 2, 410); c.rotate(-.025);
+    c.fillStyle = '#ff4fa3'; c.fillRect(-nw / 2 + 12, -66, nw, 146);
+    c.fillStyle = '#ffd400'; c.fillRect(-nw / 2, -78, nw, 146);
+    c.fillStyle = '#1a1a1a'; c.fillText(d.naam, 0, -5 + fs * .355);
+    c.restore();
+    c.fillStyle = '#17402e'; let ts = 56; c.font = ts + 'px ' + slab;
+    while (c.measureText(d.titel).width > 860 && ts > 30) { ts -= 2; c.font = ts + 'px ' + slab; }
+    c.fillText(d.titel, W / 2, 566);
+    // de bewijzen
+    c.textAlign = 'left'; c.fillStyle = '#c8102e'; c.font = '36px ' + slab; c.fillText(d.kop, 130, 660);
+    // zo groot mogelijk als alles past; past het ook klein niet, dan vallen de laatste af
+    const zet = (k, teken) => {
+      let y = 672 + 44 * k;
+      for (const r of d.regels) {
+        c.font = '700 ' + 35 * k + 'px ' + body; const vet = wrapTxt(c, r.vet, 800);
+        c.font = 31 * k + 'px ' + body; const dun = wrapTxt(c, r.dun, 800);
+        const h = (vet.length * 42 + dun.length * 36) * k;
+        if (y + h > 1110) return false;
+        if (teken) {
+          c.fillStyle = '#c8102e'; c.font = 34 * k + 'px ' + block; c.fillText('×', 126, y + 2);
+          c.fillStyle = '#1a1a1a'; c.font = '700 ' + 35 * k + 'px ' + body; vet.forEach((t, i) => c.fillText(t, 172, y + i * 42 * k));
+          c.fillStyle = '#666'; c.font = 31 * k + 'px ' + body; dun.forEach((t, i) => c.fillText(t, 172, y + (vet.length * 42 + i * 36) * k));
+        }
+        y += h + 28 * k;
+      }
+      return true;
+    };
+    zet([1.6, 1.45, 1.3, 1.15, 1, .9].find(k => zet(k)) || .9, true);
+    // stempel
+    c.save(); c.translate(800, 1158); c.rotate(-.2); c.globalAlpha = .88; c.textAlign = 'center';
+    c.strokeStyle = c.fillStyle = '#c8102e'; c.lineWidth = 9;
+    let ss = 62; c.font = ss + 'px ' + block;
+    while (c.measureText(d.stempel).width > 290 && ss > 30) { ss -= 2; c.font = ss + 'px ' + block; }
+    const sw = c.measureText(d.stempel).width + 56;
+    c.strokeRect(-sw / 2, -56, sw, 112); c.fillText(d.stempel, 0, ss * .36);
+    c.restore();
+    c.textAlign = 'left'; c.fillStyle = '#17402e'; c.font = '46px ' + slab; c.fillText(D.siteUrl(), 130, 1196);
+    c.fillStyle = '#666'; c.font = '30px ' + body;
+    c.fillText(new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }), 130, 1240);
+    return cv;
+  };
+  /* eindscherm met het diploma in beeld en een knop om het te delen */
+  D.diplomaScreen = function (spel, d, body, again) {
+    let cv = null;
+    const img = '<img class="diploma" id="dipl" alt="Diploma van ' + esc(d.naam) + '" width="1080" height="1350">';
+    D.endScreen(spel, img + '<button class="btn gold" data-a="dipl">Deel het diploma</button>' + body, again, {
+      async after() {
+        cv = cv || await D.diploma(d);
+        const i = document.getElementById('dipl'); if (i) i.src = cv.toDataURL('image/png');
+      },
+      a: {
+        async dipl() {
+          D.sfx.tap();
+          cv = cv || await D.diploma(d);
+          const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+          if (!blob) return D.toast('Plaatje maken lukte niet');
+          D.shareImage(blob, 'diploma-wie-drinkt.png', d.naam + ' heeft een diploma. Speel ook: https://' + D.siteUrl());
+        }
+      }
+    });
   };
 })(window.DMM);

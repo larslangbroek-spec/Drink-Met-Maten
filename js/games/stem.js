@@ -28,10 +28,7 @@
     a: {
       async count() {
         if (S.busy) return; S.busy = true;
-        const o = document.createElement('div'); o.className = 'countdown'; document.body.appendChild(o);
-        for (const t of ['3', '2', '1']) { o.innerHTML = '<b>' + t + '</b>'; D.sfx.tick(); D.vibe(40); await D.sleep(750); }
-        o.innerHTML = '<b class="go">Wijs!</b>'; D.sfx.go(); D.vibe([80, 40, 80]);
-        await D.sleep(1100); o.remove();
+        if (!await D.aftellen('Wijs!')) return;
         S.busy = false; S.phase = 'kies'; D.redraw();
       },
       loser(p) { D.drink(p, 2); D.sfx.bad(); D.toast(p + ' drinkt 2'); next(); },

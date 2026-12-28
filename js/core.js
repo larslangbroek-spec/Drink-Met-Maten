@@ -256,6 +256,44 @@ window.DMM = (function () {
     setTimeout(() => c.remove(), 3200);
   };
 
+  /* 3, 2, 1 en dan een woord, over het hele scherm. Geeft false als je intussen het spel verlaat. */
+  D.aftellen = async function (woord) {
+    const o = document.createElement('div');
+    o.className = 'countdown'; o.dataset.ov = '1'; document.body.appendChild(o);
+    for (const t of ['3', '2', '1']) {
+      o.innerHTML = '<b>' + t + '</b>'; D.sfx.tick(); D.vibe(40);
+      await D.sleep(750);
+      if (!o.isConnected) return false; // D.home ruimt hem op
+    }
+    o.innerHTML = '<b class="go">' + esc(woord) + '</b>'; D.sfx.go(); D.vibe([80, 40, 80]);
+    await D.sleep(woord === 'Wijs!' ? 1100 : 600);
+    const nog = o.isConnected;
+    o.remove();
+    return nog;
+  };
+  /* klok: tik(over) bij elke seconde, klaar() als de tijd om is. Geeft een functie terug die de klok stopt. */
+  D.klok = function (sec, tik, klaar) {
+    const eind = Date.now() + sec * 1000;
+    let vorig = sec;
+    const t = setInterval(() => {
+      const over = Math.max(0, Math.ceil((eind - Date.now()) / 1000));
+      if (over === vorig) return;
+      vorig = over;
+      if (over && over <= 5) D.sfx.tick(over <= 3);
+      tik(over);
+      if (!over) { clearInterval(t); klaar(); }
+    }, 100);
+    return () => clearInterval(t);
+  };
+  /* balk die leegloopt; D.klokZet past hem aan zonder het scherm opnieuw te tekenen */
+  D.klokHtml = (over, sec) => '<div class="klok' + (over <= 5 ? ' bijna' : '') + '" id="klok"><i style="width:' + over / sec * 100 + '%"></i><b>' + over + '</b></div>';
+  D.klokZet = function (over, sec) {
+    const k = document.getElementById('klok'); if (!k) return;
+    k.classList.toggle('bijna', over <= 5);
+    k.firstChild.style.width = Math.max(0, over - 1) / sec * 100 + '%';
+    k.lastChild.textContent = over;
+  };
+
   /* ---------- slokkenteller ---------- */
   D.drink = function (name, n, raw) {
     if (!name || !n) return;
