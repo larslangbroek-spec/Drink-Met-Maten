@@ -8,6 +8,7 @@ Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (
 - Geen bouwstap nodig: open `index.html` via een webserver of GitHub Pages.
 - `js/content.nl.js`: alle teksten. Voor een nieuwe taal kopieer je dit bestand.
 - `js/content.quiz.nl.js`: vragen en categorieën van de quizspellen.
+- `js/games/ons2026.js` en `js/content.ons2026.nl.js`: special "Ons 2026", tot en met 15 januari 2027 op het beginscherm (datum: `TOT`). Daarna mogen beide weg. Deellink: `wiedrinkt.nl/#2026`.
 - `js/core.js`: opslag, spelers, geluid, schermen, slokkenteller.
 - `js/games/*.js`: elk spel houdt zijn toestand in één object `S` en verandert dat alleen via acties, zodat het later over meerdere telefoons gedeeld kan worden.
 - `sw.js`: offline spelen. Verhoog `VERSION` bij elke wijziging.
