@@ -102,19 +102,7 @@
         S.busy = false; S.phase = 'wie'; D.redraw();
       },
       wie(p) { if (!S.busy) kies(p); },
-      gelijk() {
-        if (S.busy) return;
-        D.sheet('<h2>Gelijkspel</h2><p>Tik aan wie evenveel vingers kregen. De app kiest wie moet antwoorden.</p><div class="chips stemnames" style="margin-bottom:14px">' +
-          mee().map(p => '<button class="chip plain" data-s="t" data-p="' + esc(p) + '" aria-pressed="false">' + esc(p) + '</button>').join('') +
-          '</div><button class="btn sm" data-s="ok" style="width:100%">Kies voor ons</button>', (v, b, close, el) => {
-          if (v === 't') { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); D.sfx.tap(); }
-          if (v === 'ok') {
-            const ps = [...el.querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.p);
-            if (ps.length < 2) return D.toast('Tik minstens 2 namen aan');
-            close(); kies(D.pick(ps));
-          }
-        });
-      },
+      gelijk() { if (!S.busy) D.gelijkspel(mee(), 'De app kiest wie moet antwoorden.', kies); },
       toon() { stopKlok(); S.phase = 'oordeel'; D.sfx.flip(); D.redraw(); },
       fout() {
         const p = S.wie;

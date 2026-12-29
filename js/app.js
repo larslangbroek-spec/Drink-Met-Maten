@@ -3,11 +3,35 @@
   'use strict';
   const esc = D.esc, T = D.T;
 
+  D.modeSeg = modeSeg;
   function modeSeg() {
     return '<div class="seg" role="group" aria-label="Modus">' + ['braaf', 'ondeugend', 'x'].map(m =>
       '<button data-a="mode" data-v="' + m + '" class="' + (m === 'x' ? 'x' : '') + '" aria-pressed="' + (D.settings.mode === m) + '">' +
       T.modes[m].name + '<small>' + T.modes[m].sub + '</small></button>').join('') + '</div>';
   }
+
+  /* namen met invulveld, ook gebruikt door de special */
+  function namen() {
+    return '<div class="chips">' + D.players.map((p, i) => '<span class="chip">' + esc(p) +
+        '<button data-a="del" data-v="' + i + '" aria-label="' + esc(p) + ' weghalen">×</button></span>').join('') + '</div>' +
+      '<form class="addrow" id="addf" autocomplete="off"><input id="pname" maxlength="18" placeholder="' + (D.players.length ? 'Nog een maat' : 'Naam van een maat') +
+      '" enterkeyhint="done" aria-label="Naam van een speler"><button class="btn sm" type="submit">Erbij</button></form>';
+  }
+  D.matenHtml = () => '<div class="sec"><span>Maten (' + D.players.length + ')</span></div>' + namen();
+  D.matenForm = function () {
+    const f = document.getElementById('addf');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('pname');
+      let n = inp.value.replace(/\s+/g, ' ').trim();
+      if (!n) return;
+      let base = n, k = 2;
+      while (D.players.some(p => p.toLowerCase() === n.toLowerCase())) n = base + ' ' + k++;
+      D.players.push(n); D.saveAll(); D.sfx.tap();
+      D.redraw();
+      const i2 = document.getElementById('pname'); if (i2) i2.focus();
+    });
+  };
 
   /* spellen per categorie; een spel dat hier niet staat komt onder 'Overig' */
   const CATS = [
@@ -93,12 +117,10 @@
       return '<main>' +
         '<div class="hero"><div><h1 class="logo">Wie<em>drinkt</em></h1>' +
           '<button class="sharebtn" data-a="sharesite">' + D.icon('share') + 'Stuur naar je maten</button></div>' + D.art('viltje') + '</div>' +
+        (D.special && D.special.live() ? D.special.html() : '') +
         '<div class="sec"><span>Maten (' + D.players.length + ')</span>' +
         (D.players.length ? '<span class="secb">' + (D.players.length > 1 ? '<button data-a="shuffle">Husselen</button>' : '') + '<button data-a="clear">Wissen</button></span>' : '') + '</div>' +
-        '<div class="chips">' + D.players.map((p, i) => '<span class="chip">' + esc(p) +
-          '<button data-a="del" data-v="' + i + '" aria-label="' + esc(p) + ' weghalen">×</button></span>').join('') + '</div>' +
-        '<form class="addrow" id="addf" autocomplete="off"><input id="pname" maxlength="18" placeholder="' + (D.players.length ? 'Nog een maat' : 'Naam van een maat') +
-        '" enterkeyhint="done" aria-label="Naam van een speler"><button class="btn sm" type="submit">Erbij</button></form>' +
+        namen() +
         '<div class="sec"><span>Modus</span><button data-a="extreme" class="xsw" aria-pressed="' + !!D.settings.extreme + '">Extreme x' + D.XF + ' <i class="tog" aria-hidden="true"></i></button></div>' + modeSeg() +
         '<button class="btn quick" data-a="quick">Gewoon beginnen<small>Start meteen met Maten Mix</small></button>' +
         '<div class="sec"><span>Of kies een spel</span><span class="secb">' +
@@ -107,26 +129,14 @@
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
         '</main>';
     },
-    after() {
-      const f = document.getElementById('addf');
-      f.addEventListener('submit', e => {
-        e.preventDefault();
-        const inp = document.getElementById('pname');
-        let n = inp.value.replace(/\s+/g, ' ').trim();
-        if (!n) return;
-        let base = n, k = 2;
-        while (D.players.some(p => p.toLowerCase() === n.toLowerCase())) n = base + ' ' + k++;
-        D.players.push(n); D.saveAll(); D.sfx.tap();
-        D.redraw();
-        const i2 = document.getElementById('pname'); if (i2) i2.focus();
-      });
-    },
+    after() { D.matenForm(); },
     a: {
       del(v) { D.players.splice(+v, 1); D.saveAll(); D.sfx.tap(); D.redraw(); },
       async clear() {
         if (!await D.confirm('Iedereen wissen?', 'Alle namen en de slokkenteller gaan weg. Handig voor een nieuwe groep.', 'Wissen', 'Laat staan')) return;
         D.players = []; D.sips = {}; D.saveAll(); D.redraw();
       },
+      special() { D.sfx.tap(); D.special.start(); },
       results() { D.sfx.tap(); D.openResults(); },
       cat(v) { D.sfx.tap(); D.openSub(catScreen(+v)); },
       installhide() { D.store.set('installHide', 1); D.sfx.tap(); D.redraw(); },

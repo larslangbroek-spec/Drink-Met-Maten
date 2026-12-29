@@ -155,12 +155,13 @@ window.DMM = (function () {
     push();
     D.show(scr);
   };
-  D.startGame = function (scr) {
+  /* stil = niet meteen de uitleg tonen */
+  D.startGame = function (scr, stil) {
     scr.game = true;
     push();
     D.wake(true);
     D.show(scr);
-    D.firstHelp(scr);
+    if (!stil) D.firstHelp(scr);
   };
   /* de eerste keer meteen de uitleg tonen */
   D.firstHelp = function (scr) {
@@ -270,6 +271,19 @@ window.DMM = (function () {
     const nog = o.isConnected;
     o.remove();
     return nog;
+  };
+  /* gelijkspel bij wijzen: tik aan wie evenveel vingers kregen, de app kiest er één */
+  D.gelijkspel = function (namen, zin, kies) {
+    D.sheet('<h2>Gelijkspel</h2><p>Tik aan wie evenveel vingers kregen. ' + zin + '</p><div class="chips stemnames" style="margin-bottom:14px">' +
+      namen.map(p => '<button class="chip plain" data-s="t" data-p="' + esc(p) + '" aria-pressed="false">' + esc(p) + '</button>').join('') +
+      '</div><button class="btn sm" data-s="ok" style="width:100%">Kies voor ons</button>', (v, b, close, el) => {
+      if (v === 't') { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); D.sfx.tap(); }
+      if (v === 'ok') {
+        const ps = [...el.querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.p);
+        if (ps.length < 2) return D.toast('Tik minstens 2 namen aan');
+        close(); kies(D.pick(ps));
+      }
+    });
   };
   /* klok: tik(over) bij elke seconde, klaar() als de tijd om is. Geeft een functie terug die de klok stopt. */
   D.klok = function (sec, tik, klaar) {

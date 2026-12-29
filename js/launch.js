@@ -14,7 +14,7 @@
         '</main><div class="foot"><button class="btn ghost" data-a="no">Nee</button><button class="btn" data-a="yes">Ja, ik ben 18+</button></div>';
     },
     a: {
-      yes() { store.set('adult', Date.now()); D.sfx.good(); D.vibe(30); D.show(D.homeScreen); newNight(); },
+      yes() { store.set('adult', Date.now()); D.sfx.good(); D.vibe(30); open(); },
       no() { D.sheet('<h2>Helaas</h2><p>Kom terug als je 18 bent. Tot die tijd: succes met school.</p><button class="btn sm" data-s="close" style="width:100%">Oké</button>'); }
     }
   };
@@ -44,10 +44,17 @@
   }
   document.addEventListener('click', () => touch(), true);
 
-  D.boot = function () {
-    if (!store.get('adult', 0)) return D.show(gate);
+  /* wiedrinkt.nl/#2026 (staat bij gedeelde kaarten) opent meteen de special */
+  function open() {
+    const special = location.hash === '#2026';
+    if (special) history.replaceState(null, '', location.pathname);
     D.show(D.homeScreen);
     newNight();
+    if (special) D.special && D.special.live() ? D.special.start() : D.toast('Deze special is voorbij. Speel iets anders!');
+  }
+  D.boot = function () {
+    if (!store.get('adult', 0)) return D.show(gate);
+    open();
   };
 
   /* ---------- uitslag met prijzen ---------- */
