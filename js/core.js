@@ -33,7 +33,7 @@ window.DMM = (function () {
   D.sleep = ms => new Promise(r => setTimeout(r, ms));
   D.plural = (n, one, more) => n + ' ' + (n === 1 ? one : more);
   D.slok = n => D.plural(n, 'slok', 'slokken');
-  /* Extreme modus: alle slokken x2, met een maximum per keer. D.x(n) rekent om, D.xt(html) past teksten aan. */
+  /* Extreme modus: alle slokken x2, met een maximum per keer voor wie drinkt (uitdelen mag meer zijn). D.x(n) rekent om, D.xt(html) past teksten aan. */
   D.XF = 2;
   D.XMAX = 10;
   const dubbel = n => Math.sign(n) * Math.min(D.XMAX, Math.abs(n) * D.XF); // min: slokken terugdraaien
@@ -43,19 +43,22 @@ window.DMM = (function () {
   const WN = { 'één': 1, 'een': 1, 'twee': 2, 'drie': 3, 'vier': 4, 'vijf': 5 };
   const NUM = '(<b>)?(\\d+)(</b>)?';
   const XRE = new RegExp(
-    '((?:[Dd]rink(?:t|en)?|[Dd]eel(?:t)?|[Nn]eem(?:t)?|kost)(?:\\s+(?:er|je|jij|hij|ze|allebei|samen|zelf|nog|dan|<u>[^<]*</u>))*\\s+)' + NUM + '(?![\\d.,]\\d)' +
+    '((?:[Dd]rink(?:t|en)?|[Dd]e(?:elt?|len)|[Nn]eem(?:t)?|kost)(?:\\s+(?:er|je|jij|hij|ze|allebei|samen|zelf|nog|dan|<u>[^<]*</u>))*\\s+)' + NUM + '(?![\\d.,]\\d)' +
     '|' + NUM + '(\\s+(?:extra\\s+)?)(slok(?:je|jes|ken)?|drinkt|drinken)\\b' +
     '|\\b([Éé]én|[Ee]en|[Tt]wee|[Dd]rie|[Vv]ier|[Vv]ijf)\\s+(slok|slokken)\\b', 'g');
   D.xt = function (h) {
     if (!D.settings.extreme || typeof h !== 'string') return h;
-    return h.replace(XRE, (m, pre, b1, n1, e1, b2, n2, e2, sp, w, wn) => {
-      if (pre != null) return pre + (b1 || '') + dubbel(+n1) + (e1 || '');
+    return h.replace(XRE, (m, pre, b1, n1, e1, b2, n2, e2, sp, w, wn, ws, pos) => {
+      /* uitdelen: "deelt 8 uit" of "8 slokken uitdelen" */
+      const uit = pre != null ? /^de/i.test(pre) : /^[^.!?<]*?\buit(delen)?\b/.test(h.slice(pos + m.length));
+      const maal = n => uit ? n * D.XF : dubbel(n);
+      if (pre != null) return pre + (b1 || '') + maal(+n1) + (e1 || '');
       if (n2 != null) {
-        const v = dubbel(+n2);
+        const v = maal(+n2);
         const word = /^slok/.test(w) ? (w === 'slok' ? 'slokken' : w === 'slokje' ? 'slokjes' : w) : w;
         return (b2 ? '<b>' + v + '</b>' : v) + sp + word;
       }
-      return dubbel(WN[wn.toLowerCase()]) + ' slokken';
+      return maal(WN[wn.toLowerCase()]) + ' slokken';
     });
   };
   /* getal dat niet meer verdubbeld mag worden (totalen) */

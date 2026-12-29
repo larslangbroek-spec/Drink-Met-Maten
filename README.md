@@ -14,6 +14,6 @@ Drankspellen voor op één telefoon die rondgaat. Namen invoeren, modus kiezen (
 - `sw.js`: offline spelen. Verhoog `VERSION` bij elke wijziging.
 - `js/launch.js`: 18+-scherm, "nieuwe avond?"-vraag, uitslag met prijzen en deelbaar plaatje.
 - Bezoekers: GoatCounter (zonder cookies) op larslangbroek.goatcounter.com. Elke start van een spel vanuit het menu telt als gebeurtenis `spel-<id>` (`D.tel`).
-- Extreme: slokken x2, hooguit `D.XMAX` (10) per keer.
+- Extreme: slokken x2, hooguit `D.XMAX` (10) per keer voor wie drinkt. Uitdelen heeft geen maximum.
 
 Drink met verstand. Alleen voor 18+.

@@ -181,7 +181,7 @@
       },
       async extreme() {
         if (!D.settings.extreme) {
-          const ok = await D.confirm('Extreme modus?', 'Alle slokken in elk spel worden verdubbeld, tot hooguit ' + D.XMAX + ' per keer. Ken je grens: water mag altijd.', 'Kom maar op', 'Toch niet');
+          const ok = await D.confirm('Extreme modus?', 'Alle slokken in elk spel worden verdubbeld. Ken je grens: water mag altijd.', 'Kom maar op', 'Toch niet');
           if (!ok) return;
           D.sfx.boom(); D.vibe([120, 60, 120]);
         } else D.sfx.tap();
