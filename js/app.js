@@ -41,6 +41,11 @@
     { name: 'Gokken en inzetten', sub: 'Zet slokken in en hoop op geluk', ids: ['paarden', 'beurs'] },
     { name: 'Snel: wie drinkt?', sub: 'Eén tik en het lot beslist', ids: ['vingers', 'rad', 'beker'] }
   ];
+  /* start vanuit het menu; 'nog een keer' binnen een spel telt niet mee */
+  function startSpel(g) {
+    D.tel('spel-' + g.id, 'Spel: ' + g.name, true);
+    g.start();
+  }
   function tile(g) {
     const few = D.players.length > 0 && D.players.length < g.min;
     return '<button class="tile' + (few ? ' few' : '') + '" data-a="play" data-v="' + g.id + '">' + D.art(g.art) +
@@ -85,7 +90,7 @@
             return;
           }
           D.sfx.tap();
-          g.start();
+          startSpel(g);
         }
       }
     };
@@ -127,6 +132,7 @@
         '<button data-a="random">Verras ons</button>' + (D.totalSips() ? '<button data-a="results">Uitslag</button>' : '') + '<button data-a="settings">Instellingen</button></span></div>' +
         cats() + D.installHtml() +
         '<p class="note">Drink met verstand. Alleen voor 18+. Water tussendoor telt ook als slok.</p>' +
+        '<p class="note">Namen blijven op deze telefoon. We tellen bezoekers zonder cookies. <button class="notelink" data-a="privacy">Privacy</button></p>' +
         '</main>';
     },
     after() { D.matenForm(); },
@@ -175,7 +181,7 @@
       },
       async extreme() {
         if (!D.settings.extreme) {
-          const ok = await D.confirm('Extreme modus?', 'Alle slokken in elk spel worden verdubbeld. Ken je grens: water mag altijd.', 'Kom maar op', 'Toch niet');
+          const ok = await D.confirm('Extreme modus?', 'Alle slokken in elk spel worden verdubbeld, tot hooguit ' + D.XMAX + ' per keer. Ken je grens: water mag altijd.', 'Kom maar op', 'Toch niet');
           if (!ok) return;
           D.sfx.boom(); D.vibe([120, 60, 120]);
         } else D.sfx.tap();
@@ -191,7 +197,16 @@
           return;
         }
         D.sfx.tap();
-        g.start();
+        startSpel(g);
+      },
+      privacy() {
+        D.sfx.tap();
+        D.sheet('<h2>Privacy</h2><div class="uitleg"><ul>' +
+          '<li><b>Namen en slokken</b> staan alleen op deze telefoon. Wij krijgen ze niet. Een plaatje met namen gaat pas weg als jij het deelt.</li>' +
+          '<li><b>Bezoekers tellen</b> doen we met GoatCounter, zonder cookies (kleine volgbestandjes). We zien hoeveel mensen er komen, welke spellen worden gestart en dingen als land en soort telefoon. Niet wie je bent.</li>' +
+          '<li><b>Lettertypen</b> komen van Google. Google krijgt daarbij je IP-adres, het adres van je internetverbinding.</li>' +
+          '<li><b>Alles weg?</b> Wis in je browser de gegevens van deze site.</li>' +
+          '</ul></div><button class="btn sm" data-s="close" style="width:100%">Oké</button>');
       },
       settings() {
         const draw = () => '<h2>Instellingen</h2>' +

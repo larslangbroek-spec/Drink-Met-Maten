@@ -14,7 +14,7 @@
     S.round++;
     S.duo = D.who(2);
     /* meestal 2-6, soms een vette pot */
-    S.pot = Math.random() < .25 ? 7 + D.rnd(4) : 2 + D.rnd(5);
+    S.pot = D.inzetMax(Math.random() < .25 ? 7 + D.rnd(4) : 2 + D.rnd(5));
     S.pick = {}; S.ci = 0; S.open = false; S.left = PRAAT;
     S.phase = 'intro';
     D.sfx.flip(); D.redraw();

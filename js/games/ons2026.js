@@ -8,7 +8,7 @@
   const SLAB = '"Alfa Slab One", Georgia, serif', BLOCK = '"Archivo Black", Impact, sans-serif', BODY = 'Karla, sans-serif';
   let S;
 
-  const tel = wat => { try { window.goatcounter.count({ path: 'ons-2026-' + wat, title: 'Ons 2026: ' + wat, event: true }); } catch (e) { } };
+  const tel = wat => D.tel('ons-2026-' + wat, 'Ons 2026: ' + wat);
   const nl = n => Number(n).toLocaleString('nl-NL');
   const getal = (n, s) => s === '€' ? '€' + nl(n) : nl(n) + (s === 'x' ? 'x' : '');
   const nm = p => '<b>' + esc(p) + '<!----></b>';
