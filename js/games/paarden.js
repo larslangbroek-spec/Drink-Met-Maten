@@ -15,7 +15,7 @@
   function newGame() {
     const prev = D.store.get('bets', {});
     S = { phase: 'bet', bets: {}, deck: [], side: [], open: [], pos: { '♥': 0, '♦': 0, '♣': 0, '♠': 0 }, last: null, say: '', winner: null };
-    D.players.forEach((p, i) => S.bets[p] = prev[p] && SU.includes(prev[p].s) ? { s: prev[p].s, n: prev[p].n } : { s: SU[i % 4], n: 2 });
+    D.players.forEach((p, i) => S.bets[p] = prev[p] && SU.includes(prev[p].s) ? { s: prev[p].s, n: D.inzetMax(prev[p].n) } : { s: SU[i % 4], n: 2 });
   }
   function stopAuto() { clearInterval(auto); auto = null; }
 
@@ -112,7 +112,7 @@
         '<div class="foot"><button class="btn ghost" data-a="auto">' + (auto ? 'Pauze' : 'Automatisch') + '</button><button class="btn" data-a="step">Draai kaart</button></div>';
     },
     a: {
-      n(v) { const [i, d] = v.split('|'); const b = S.bets[D.players[+i]]; b.n = Math.min(20, Math.max(1, b.n + +d)); D.sfx.tap(); D.redraw(); },
+      n(v) { const [i, d] = v.split('|'); const b = S.bets[D.players[+i]]; b.n = Math.min(D.inzetMax(20), Math.max(1, b.n + +d)); D.sfx.tap(); D.redraw(); },
       suit(v) { const [i, s] = v.split('|'); S.bets[D.players[+i]].s = s; D.sfx.tap(); D.redraw(); },
       go: startRace,
       step() { if (!auto) step(); },
